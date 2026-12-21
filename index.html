@@ -168,6 +168,15 @@ img{max-width:100%}
   margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:14px 16px 14px;box-shadow:var(--shadow);
 }
+.cal-hint{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  margin:0 0 9px;padding:8px 12px;border-radius:14px;
+  background:linear-gradient(135deg,#fcf6e8 0%,#f5ead2 100%);
+  border:1px dashed #e6d2a4;
+  font-family:'Gowun Batang',serif;font-size:14px;font-weight:700;
+  color:#7c5c1e;letter-spacing:.01em;line-height:1.45;text-align:center;
+}
+.cal-hint::before{content:'✦';color:var(--gold);font-size:12px;flex:0 0 auto}
 .weekdays{display:grid;grid-template-columns:repeat(7,1fr);padding-bottom:8px;border-bottom:1px solid var(--line-soft)}
 .weekdays span{text-align:center;font-size:12px;color:var(--ink-2);letter-spacing:.06em}
 .weekdays span:first-child{color:var(--red)}
@@ -482,6 +491,7 @@ textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(1
   .virtue-head strong{font-size:20px}
   .virtue-card p{font-size:14px}
   .cal-card{padding:11px 8px 12px;border-radius:20px}
+  .cal-hint{font-size:13px;padding:7px 10px;margin-bottom:8px;gap:6px}
   .cal-grid{gap:2px;margin-top:8px}
   .cell{min-height:60px;padding:6px 1px 4px;border-radius:11px}
   .dnum{width:26px;height:26px;font-size:15.5px}
@@ -555,6 +565,7 @@ textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(1
     </section>
 
     <section class="cal-card" aria-label="2027년 달력">
+      <p class="cal-hint">날짜를 누르면 매일 일정을 기록할 수 있어요</p>
       <div class="weekdays" aria-hidden="true">
         <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
       </div>
