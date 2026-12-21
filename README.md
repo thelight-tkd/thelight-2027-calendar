@@ -28,7 +28,7 @@ thelight-2027-calendar/
 ```
 
 ### 공개 주소 (배포 완료)
-**https://tkdcho79-maker.github.io/thelight-2027-calendar/**
+**https://thelight-tkd.github.io/thelight-2027-calendar/**
 
 ### 휴대폰 홈 화면에 추가 (앱처럼 설치)
 - **Android(Chrome)**: 주소를 연 뒤 메뉴 ⋮ → **앱 설치** 또는 **홈 화면에 추가**.
@@ -190,10 +190,10 @@ var GOOGLE_CLIENT_ID = '123456789012-xxxxxxxxxxxxxxxx.apps.googleusercontent.com
 
 ## 8. 배포 체크리스트 (완료)
 
-- [x] GitHub Pages에 `thelight-2027-calendar` 올리기 → https://tkdcho79-maker.github.io/thelight-2027-calendar/
+- [x] GitHub Pages에 `thelight-2027-calendar` 올리기 → https://thelight-tkd.github.io/thelight-2027-calendar/
 - [x] Google Cloud 프로젝트(`TheLight-2027-Calendar`) 생성 → Google Drive API 사용 설정
 - [x] OAuth 동의 화면(External, `drive.file`, 게시 상태 → 프로덕션)
-- [x] OAuth 클라이언트 ID(웹, 이름 `2027 가족 달력 웹`) 생성 · 승인된 JavaScript 출처 `https://tkdcho79-maker.github.io` 등록
+- [x] OAuth 클라이언트 ID(웹, 이름 `2027 가족 달력 웹`) 생성 · 승인된 JavaScript 출처 `https://thelight-tkd.github.io` 등록
 - [x] 클라이언트 ID를 `index.html` 의 `GOOGLE_CLIENT_ID` 에 입력 후 다시 배포 (2026-12-21)
 - [x] PWA 매니페스트·아이콘 추가 (Android Chrome / iOS Safari 홈 화면에 추가 지원)
 - [x] 실제 배포 주소에서 연결 → 기록 → 새로고침 유지 → 드라이브 파일 생성 확인 (2026-12-21 테스트 완료)
