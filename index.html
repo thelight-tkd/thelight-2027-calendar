@@ -420,15 +420,15 @@ textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(1
 .welcome-list li{padding-left:16px;position:relative}
 .welcome-list li::before{content:'✦';position:absolute;left:0;top:0;color:var(--gold);font-size:10px}
 .welcome-list b{color:var(--ink)}
-.welcome-install{margin:0 0 18px;padding:11px 13px 12px;text-align:left;background:#fffdf8;border:1px solid var(--line-soft);border-radius:16px}
-.welcome-install-title{font-size:12.5px;font-weight:700;color:var(--navy);margin:0 0 7px}
+.welcome-install{margin:0 0 16px;padding:11px 13px 12px;text-align:left;background:#fffdf8;border:1px solid var(--line-soft);border-radius:16px}
+.welcome-install-title{font-size:12.5px;font-weight:700;color:var(--navy);margin:0 0 6px}
 .welcome-install-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-.welcome-install-list li{display:grid;grid-template-columns:max-content 1fr;gap:8px;align-items:start;font-size:12px;line-height:1.65;color:var(--ink-2)}
-.welcome-install-list .wi-dev{color:var(--navy);font-weight:700;white-space:nowrap}
+.welcome-install-list li{display:block;font-size:12px;line-height:1.6;color:var(--ink-2)}
+.welcome-install-list .wi-dev{display:block;font-size:11.5px;line-height:1.5;color:var(--navy);font-weight:700}
+.welcome-install-list .wi-how{display:block}
 .welcome-install-list .wi-how b{color:var(--ink);font-weight:700}
 .welcome-install-list .wi-key{display:inline-block;padding:0 5px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:11px;line-height:1.55;font-weight:700;vertical-align:1px}
-.welcome-install-list .wi-kakao{padding-top:7px;border-top:1px dashed var(--line-soft)}
-@media (max-width:360px){.welcome-install-list li{grid-template-columns:1fr;gap:1px}}
+.welcome-install-list .wi-kakao{padding-top:6px;border-top:1px dashed var(--line-soft)}
 .welcome-reopen{margin-top:12px;min-height:38px;padding:7px 14px;font-size:12.5px}
 
 /* ── Lightbox ── */
@@ -509,6 +509,12 @@ textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(1
   .dot{width:6px;height:6px;top:5px;right:5px}
   .records-card{padding:14px 12px 12px}
   .modal-card{padding:18px 16px 22px;border-radius:22px}
+  .welcome-card{padding:22px 16px 20px}
+  .welcome-logo{height:48px;margin-bottom:6px}
+  .welcome-card h2{font-size:21px;margin:4px 0 8px}
+  .welcome-card p{font-size:13px;margin-bottom:10px}
+  .welcome-list{margin-bottom:14px;padding:10px 12px;line-height:1.75}
+  .welcome-install{margin-bottom:14px;padding:10px 12px 11px}
   .keypad{grid-template-columns:repeat(3,68px);gap:10px}
   .keypad button{width:68px;height:68px;font-size:23px}
 }
