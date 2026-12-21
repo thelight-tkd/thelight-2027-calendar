@@ -242,6 +242,10 @@ img{max-width:100%}
 .rec-mood{font-size:11px;color:var(--ink-2);display:inline-flex;align-items:center;gap:3px}
 .rec-memo{font-size:14px;color:var(--ink);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rec-line{font-family:'Gowun Batang',serif;font-size:13.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-grat{display:flex;flex-direction:column;gap:1px;margin-top:3px}
+.rec-grat-item{display:flex;align-items:baseline;gap:5px;min-width:0;font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-grat-item b{flex:0 0 auto;color:var(--gold);font-family:'Gowun Batang',serif;font-weight:700;font-size:11.5px}
+.rec-grat-item span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .rec-chev{color:#c5b8a3;font-size:20px;flex:0 0 auto}
 
 /* ── Footer ── */
@@ -318,6 +322,23 @@ textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(1
 }
 .mchip:hover{background:#faf5ea}
 .mchip.active{border-color:var(--gold);background:var(--gold-bg);color:var(--ink);font-weight:700;box-shadow:0 0 0 2px rgba(191,150,70,.14)}
+.gratitude-box{
+  background:linear-gradient(180deg,#fdf8ec,#fbf3e2);border:1px solid #eedfbe;border-radius:16px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:8px;
+}
+.gratitude-row{display:flex;align-items:center;gap:8px;cursor:text}
+.gratitude-num{
+  flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#fffaf0;border:1px solid #e6d2a4;
+  color:#8c6a28;font-family:'Gowun Batang',serif;font-weight:700;font-size:12.5px;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.gratitude-row input{
+  flex:1;min-width:0;width:100%;border:1px solid var(--line);background:#fffefa;border-radius:12px;
+  padding:9px 12px;font-family:inherit;font-size:14.5px;line-height:1.4;color:var(--ink);
+  transition:border-color .15s,box-shadow .15s;
+}
+.gratitude-row input::placeholder{color:#b9ac9b}
+.gratitude-row input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(191,150,70,.16)}
 .sheet-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:18px}
 .saved-hint{font-size:12px;color:var(--green);min-height:16px}
 .sheet-actions .link-btn{margin-left:auto}
@@ -579,6 +600,13 @@ textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(1
 
     <label class="field-label" for="lineInput"><span class="fl-dot"></span>우리 아이 · 가족 한 줄 기록</label>
     <textarea id="lineInput" rows="2" maxlength="500" placeholder="예: 오늘 아이가 처음으로 앞차기를 성공했어요. / 가족 모두 건강해서 고마운 하루"></textarea>
+
+    <div class="field-label" id="gratitudeLabel"><span class="fl-dot"></span>오늘의 감사 세 가지</div>
+    <div class="gratitude-box" role="group" aria-labelledby="gratitudeLabel">
+      <label class="gratitude-row"><span class="gratitude-num" aria-hidden="true">1</span><input type="text" id="gratitude1" maxlength="120" placeholder="오늘 고마웠던 일 하나" aria-label="오늘의 감사 하나" autocomplete="off" enterkeyhint="next"></label>
+      <label class="gratitude-row"><span class="gratitude-num" aria-hidden="true">2</span><input type="text" id="gratitude2" maxlength="120" placeholder="고마운 사람" aria-label="오늘의 감사 둘" autocomplete="off" enterkeyhint="next"></label>
+      <label class="gratitude-row"><span class="gratitude-num" aria-hidden="true">3</span><input type="text" id="gratitude3" maxlength="120" placeholder="나에게 고마운 것" aria-label="오늘의 감사 셋" autocomplete="off" enterkeyhint="done"></label>
+    </div>
 
     <div class="field-label"><span class="fl-dot"></span>오늘의 마음</div>
     <div class="mood-chips" id="moodChips"></div>
@@ -852,6 +880,7 @@ var recordsList = $('recordsList'), recordsCount = $('recordsCount');
 var dayWrap = $('dayWrap'), dayBackdrop = $('dayBackdrop'), dayTitle = $('dayTitle'), dayHoliday = $('dayHoliday');
 var dayClose = $('dayClose'), memoInput = $('memoInput'), lineInput = $('lineInput');
 var moodChips = $('moodChips'), gcalBtn = $('gcalBtn'), savedHint = $('savedHint'), deleteBtn = $('deleteBtn');
+var gratitudeInputs = [$('gratitude1'), $('gratitude2'), $('gratitude3')];
 
 var settingsWrap = $('settingsWrap'), settingsClose = $('settingsClose');
 var pinStatus = $('pinStatus'), pinOffBox = $('pinOffBox'), pinEnableBtn = $('pinEnableBtn');
@@ -917,8 +946,21 @@ function fmtDateTime(iso){
     return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }catch(e){ return ''; }
 }
+function cleanGratitude(v){
+  var out = ['', '', ''];
+  if(Array.isArray(v)){
+    for(var i = 0; i < 3; i++) out[i] = (typeof v[i] === 'string') ? v[i] : '';
+  }
+  return out;
+}
+function gratitudeText(g){
+  return !!(Array.isArray(g) && ((g[0] && String(g[0]).trim()) || (g[1] && String(g[1]).trim()) || (g[2] && String(g[2]).trim())));
+}
+function readGratitudeInputs(){
+  return [gratitudeInputs[0].value, gratitudeInputs[1].value, gratitudeInputs[2].value];
+}
 function hasContent(r){
-  return !!(r && ((r.memo && r.memo.trim()) || (r.line && r.line.trim()) || r.mood));
+  return !!(r && ((r.memo && r.memo.trim()) || (r.line && r.line.trim()) || r.mood || gratitudeText(r.gratitude)));
 }
 function findMood(id){
   for(var i = 0; i < MOODS.length; i++){ if(MOODS[i].id === id) return MOODS[i]; }
@@ -959,9 +1001,10 @@ function normalizeState(raw){
     var memo = typeof r.memo === 'string' ? r.memo : '';
     var line = typeof r.line === 'string' ? r.line : '';
     var mood = typeof r.mood === 'string' ? r.mood : '';
+    var gratitude = cleanGratitude(r.gratitude);
     if(mood && !findMood(mood)) mood = '';
-    if(!memo.trim() && !line.trim() && !mood) return;
-    s.records[k] = { memo: memo, line: line, mood: mood, updatedAt: typeof r.updatedAt === 'string' ? r.updatedAt : '' };
+    if(!memo.trim() && !line.trim() && !mood && !gratitudeText(gratitude)) return;
+    s.records[k] = { memo: memo, line: line, mood: mood, gratitude: gratitude, updatedAt: typeof r.updatedAt === 'string' ? r.updatedAt : '' };
   });
 
   var st = (raw.settings && typeof raw.settings === 'object') ? raw.settings : {};
@@ -1213,6 +1256,12 @@ function renderRecords(){
     var mood = findMood(r.mood);
     var memo = (r.memo || '').replace(/\s+/g, ' ').trim();
     var line = (r.line || '').replace(/\s+/g, ' ').trim();
+    var grat = cleanGratitude(r.gratitude);
+    var gratHtml = '';
+    for(var gi = 0; gi < 3; gi++){
+      var gt = grat[gi].replace(/\s+/g, ' ').trim();
+      if(gt) gratHtml += '<span class="rec-grat-item"><b>' + (gi + 1) + '</b><span>' + esc(gt) + '</span></span>';
+    }
 
     return '<button type="button" class="rec-item" data-date="' + d + '">'
       + '<span class="rec-date"><b>' + day + '</b><span>' + DOW_KO[dow] + (hol ? ' · ' + esc(hol.short) : '') + '</span></span>'
@@ -1220,6 +1269,7 @@ function renderRecords(){
       + (mood ? '<span class="rec-mood" style="color:' + mood.color + '">' + mood.emoji + ' ' + esc(mood.label) + '</span>' : '')
       + (memo ? '<span class="rec-memo">' + esc(memo) + '</span>' : '')
       + (line ? '<span class="rec-line">' + esc(line) + '</span>' : '')
+      + (gratHtml ? '<span class="rec-grat">' + gratHtml + '</span>' : '')
       + '</span>'
       + '<span class="rec-chev" aria-hidden="true">›</span>'
       + '</button>';
@@ -1293,9 +1343,11 @@ function openDay(dateStr){
     dayHoliday.hidden = true;
   }
 
-  var rec = state.records[dateStr] || { memo: '', line: '', mood: '' };
+  var rec = state.records[dateStr] || { memo: '', line: '', mood: '', gratitude: ['', '', ''] };
   memoInput.value = rec.memo || '';
   lineInput.value = rec.line || '';
+  var grat = cleanGratitude(rec.gratitude);
+  for(var gi = 0; gi < 3; gi++) gratitudeInputs[gi].value = grat[gi];
   renderMoodChips(rec.mood || '');
 
   savedHint.textContent = hasContent(rec) && rec.updatedAt ? ('기록됨 · ' + fmtDateTime(rec.updatedAt)) : '';
@@ -1341,13 +1393,14 @@ function onDayInput(){
   var dateStr = selectedDate;
   var memo = memoInput.value;
   var line = lineInput.value;
+  var gratitude = readGratitudeInputs();
   var prev = state.records[dateStr];
   var mood = prev ? (prev.mood || '') : '';
 
   autoGrow(memoInput);
   autoGrow(lineInput);
 
-  if(!memo.trim() && !line.trim() && !mood){
+  if(!memo.trim() && !line.trim() && !mood && !gratitudeText(gratitude)){
     if(prev) delete state.records[dateStr];
     savedHint.textContent = '';
     deleteBtn.style.visibility = 'hidden';
@@ -1359,7 +1412,7 @@ function onDayInput(){
     return;
   }
 
-  state.records[dateStr] = { memo: memo, line: line, mood: mood, updatedAt: new Date().toISOString() };
+  state.records[dateStr] = { memo: memo, line: line, mood: mood, gratitude: gratitude, updatedAt: new Date().toISOString() };
   editDirty = true;
   deleteBtn.style.visibility = 'visible';
   savedHint.textContent = '저장 중…';
@@ -1378,16 +1431,17 @@ function onDayInput(){
 function setMood(moodId){
   if(!selectedDate) return;
   var dateStr = selectedDate;
-  var r = state.records[dateStr] || { memo: memoInput.value, line: lineInput.value, mood: '' };
+  var r = state.records[dateStr] || { memo: memoInput.value, line: lineInput.value, mood: '', gratitude: readGratitudeInputs() };
   var next = (r.mood === moodId) ? '' : moodId;
   var memo = memoInput.value;
   var line = lineInput.value;
+  var gratitude = readGratitudeInputs();
 
-  if(!memo.trim() && !line.trim() && !next){
+  if(!memo.trim() && !line.trim() && !next && !gratitudeText(gratitude)){
     delete state.records[dateStr];
     deleteBtn.style.visibility = 'hidden';
   }else{
-    state.records[dateStr] = { memo: memo, line: line, mood: next, updatedAt: new Date().toISOString() };
+    state.records[dateStr] = { memo: memo, line: line, mood: next, gratitude: gratitude, updatedAt: new Date().toISOString() };
     deleteBtn.style.visibility = 'visible';
   }
   renderMoodChips(next);
@@ -1446,6 +1500,7 @@ function deleteDayRecord(){
   delete state.records[selectedDate];
   memoInput.value = '';
   lineInput.value = '';
+  for(var gi = 0; gi < gratitudeInputs.length; gi++) gratitudeInputs[gi].value = '';
   renderMoodChips('');
   deleteBtn.style.visibility = 'hidden';
   editDirty = false;
@@ -2116,6 +2171,16 @@ function bindEvents(){
   dayBackdrop.addEventListener('click', closeDay);
   memoInput.addEventListener('input', onDayInput);
   lineInput.addEventListener('input', onDayInput);
+  for(var gi = 0; gi < gratitudeInputs.length; gi++){
+    gratitudeInputs[gi].addEventListener('input', onDayInput);
+    gratitudeInputs[gi].addEventListener('keydown', function(ev){
+      if(ev.key !== 'Enter') return;
+      ev.preventDefault();
+      var idx = gratitudeInputs.indexOf(this);
+      if(idx >= 0 && idx < gratitudeInputs.length - 1) gratitudeInputs[idx + 1].focus();
+      else this.blur();
+    });
+  }
   moodChips.addEventListener('click', function(ev){
     var b = ev.target.closest ? ev.target.closest('.mchip') : null;
     if(!b) return;
