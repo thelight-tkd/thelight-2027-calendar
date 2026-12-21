@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>더빛광교태권도장 · 2027 가족 달력</title>
+<meta name="description" content="더빛광교태권도장이 부모님께 드리는 2027년 가족 달력. 따뜻한 태권도 일러스트, 2027 공휴일, 날짜별 기록, 개인 비밀번호 잠금, 부모님 본인 구글 드라이브 백업.">
+<meta name="theme-color" content="#1f2a54">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="더빛 2027 달력">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f2a54'/%3E%3Cpath d='M32 11l5.9 13L52 25.7l-10.2 9.5 2.5 13.7L32 42.3l-12.3 6.6 2.5-13.7L12 25.7l14.1-1.7z' fill='%23e6c36a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f9f6f0;
+  --paper-deep:#efe8dc;
+  --card:#fffdf8;
+  --ink:#2c241b;
+  --ink-2:#5d5245;
+  --ink-3:#8d8071;
+  --line:#e7ddcc;
+  --line-soft:#f0e8da;
+  --gold:#bf9646;
+  --gold-2:#e6d2a4;
+  --gold-bg:#f7efdc;
+  --navy:#1f2a54;
+  --navy-2:#3a4878;
+  --red:#b3483d;
+  --blue:#3e5c8c;
+  --green:#4f8a68;
+  --shadow:0 10px 30px rgba(60,44,20,.08);
+  --radius:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  background-image:radial-gradient(rgba(191,150,70,.06) 1px, transparent 1px);
+  background-size:22px 22px;
+  min-height:100vh;
+  overscroll-behavior-y:none;
+}
+body.locked .app-shell{display:none}
+body.sheet-open{overflow:hidden}
+button{font-family:inherit}
+img{max-width:100%}
+.serif{font-family:'Gowun Batang','Nanum Myeongjo','Apple SD Gothic Neo',serif}
+
+/* ── App shell ── */
+.app-shell{max-width:940px;margin:0 auto;padding:0 18px 44px}
+.topbar{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 2px 10px;
+  margin:0 -4px;
+  background:rgba(249,246,240,.9);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-logo{height:36px;width:auto;display:block;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-text strong{font-family:'Gowun Batang',serif;font-size:16px;font-weight:700;letter-spacing:.01em;color:var(--navy);white-space:nowrap}
+.brand-text span{font-size:11.5px;color:var(--ink-3);letter-spacing:.08em;white-space:nowrap}
+.top-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.status-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  border-radius:999px;padding:6px 11px;font-size:11.5px;line-height:1.2;
+  cursor:pointer;max-width:150px;white-space:nowrap;
+}
+.status-pill #statusText{overflow:hidden;text-overflow:ellipsis}
+.status-pill.connected{color:var(--navy);border-color:#cfd8ec;background:#f3f6fb}
+.status-pill.syncing{color:var(--gold)}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#c7bcab;flex:0 0 auto;display:inline-block}
+.status-dot.on{background:#5b9a70;box-shadow:0 0 0 3px rgba(91,154,112,.18)}
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;padding:0;flex:0 0 auto;
+}
+.icon-btn:hover{background:#faf5ea;color:var(--ink)}
+
+/* ── Month pills ── */
+.month-pills{
+  display:flex;gap:6px;overflow-x:auto;padding:6px 2px 12px;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.month-pills::-webkit-scrollbar{display:none}
+.mpill{
+  flex:0 0 auto;min-width:48px;padding:7px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  font-size:13px;cursor:pointer;transition:all .15s;
+}
+.mpill:hover{background:#faf5ea}
+.mpill.active{background:var(--navy);border-color:var(--navy);color:#fff6e2;font-weight:700;box-shadow:0 4px 12px rgba(31,42,84,.22)}
+
+/* ── Hero ── */
+.hero{
+  display:grid;grid-template-columns:340px 1fr;
+  background:var(--card);border:1px solid var(--line);border-radius:26px;
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.hero-art{
+  padding:0;border:0;margin:0;display:block;position:relative;height:100%;
+  background:#f1e8d8;overflow:hidden;cursor:zoom-in;min-height:320px;
+}
+.hero-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.hero-art:hover img{transform:scale(1.035)}
+.hero-art::after{
+  content:'그림 크게 보기';position:absolute;right:10px;bottom:10px;
+  font-size:10.5px;letter-spacing:.04em;color:#fff8ea;background:rgba(44,36,27,.45);
+  padding:3px 9px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;
+}
+.hero-art:hover::after{opacity:1}
+.hero-text{padding:20px 26px 22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.hero-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nav-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+  color:var(--navy);font-size:22px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  padding:0 0 2px;flex:0 0 auto;
+}
+.nav-btn:hover:not(:disabled){background:var(--gold-bg);border-color:var(--gold-2)}
+.nav-btn:disabled{opacity:.3;cursor:default}
+.hero-title{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.hero-year{font-size:11.5px;letter-spacing:.22em;color:var(--gold);font-weight:700}
+.hero-title h1{
+  margin:0;font-family:'Gowun Batang',serif;font-weight:700;font-size:42px;line-height:1.15;
+  color:var(--ink);letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px;
+}
+.today-btn{
+  border:1px solid var(--gold-2);background:var(--gold-bg);color:#7c5c1e;border-radius:999px;
+  font-size:11px;padding:3px 9px;cursor:pointer;vertical-align:middle;font-family:'Gowun Dodum',sans-serif;
+}
+.virtue-card{
+  position:relative;border-radius:18px;padding:14px 16px 13px;
+  background:linear-gradient(135deg,#fcf6e8 0%,#f5ead2 100%);
+  border:1px solid #ecdcb8;
+}
+.virtue-label{display:block;font-size:10.5px;letter-spacing:.2em;color:#a17c33;font-weight:700;margin-bottom:5px}
+.virtue-head{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.virtue-star{color:var(--gold);font-size:14px}
+.virtue-head strong{font-family:'Gowun Batang',serif;font-size:22px;font-weight:700;color:var(--navy);letter-spacing:.01em}
+.virtue-card p{margin:0;font-family:'Gowun Batang',serif;font-size:15px;line-height:1.72;color:#463a2b;white-space:pre-line}
+.virtue-sign{margin-top:8px;text-align:right;font-size:11.5px;color:#9b8250;letter-spacing:.03em}
+.month-holidays{display:flex;flex-wrap:wrap;gap:5px}
+.hchip{
+  font-size:11.5px;line-height:1.3;padding:4px 9px;border-radius:999px;
+  background:#f9ece8;color:#963c32;border:1px solid #f0d6ce;white-space:nowrap;
+}
+.hchip.subst{background:#f7efe6;color:#a05a41;border-style:dashed}
+.hchip.quiet{background:transparent;color:var(--ink-3);border-color:var(--line-soft)}
+
+/* ── Calendar ── */
+.cal-card{
+  margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px 14px;box-shadow:var(--shadow);
+}
+.weekdays{display:grid;grid-template-columns:repeat(7,1fr);padding-bottom:8px;border-bottom:1px solid var(--line-soft)}
+.weekdays span{text-align:center;font-size:12px;color:var(--ink-2);letter-spacing:.06em}
+.weekdays span:first-child{color:var(--red)}
+.weekdays span:last-child{color:var(--blue)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.cell{
+  position:relative;min-height:76px;border-radius:14px;border:1px solid transparent;background:transparent;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;
+  padding:7px 2px 5px;color:var(--ink);font:inherit;min-width:0;
+}
+.cell.empty{pointer-events:none}
+.cell.day{cursor:pointer;transition:background .15s,border-color .15s,transform .08s}
+.cell.day:hover{background:#faf4e7;border-color:#efe4cf}
+.cell.day:active{transform:scale(.96)}
+.cell.day:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.dnum{
+  width:29px;height:29px;display:flex;align-items:center;justify-content:center;
+  font-family:'Gowun Batang',serif;font-size:16.5px;font-weight:400;line-height:1;border-radius:50%;
+}
+.cell.sun .dnum{color:var(--red)}
+.cell.sat .dnum{color:var(--blue)}
+.cell.holiday{background:#fdf4f0;border-color:#f4ddd6}
+.cell.holiday .dnum{color:var(--red);font-weight:700}
+.cell.holiday.subst{background:#fbf2eb;border-color:#f1e0d3}
+.cell.holiday.subst .hname{color:#a55c40}
+.cell.anniv .hname{color:#a58a58}
+.cell.has-record{background:#fbf5e5;border-color:#efe0be}
+.cell.holiday.has-record{background:#fbeadf;border-color:#efd3c4}
+.cell.today{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.cell.today .dnum{background:var(--gold);color:#fffaf0;font-weight:700}
+.cell.today.holiday .dnum{color:#fffaf0}
+.hname{
+  font-size:9.5px;line-height:1.25;letter-spacing:-.04em;color:var(--red);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-align:center;
+}
+.dot{
+  position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;
+  box-shadow:0 0 0 2px rgba(255,253,248,.92);
+}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--ink-3)}
+.cal-legend span{display:inline-flex;align-items:center;gap:6px}
+.lg-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
+.lg-hol{width:12px;height:12px;border-radius:4px;background:#fdf4f0;border:1px solid #f0cfc6;display:inline-block}
+.lg-today{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--gold);background:var(--gold-bg);display:inline-block}
+
+/* ── Records list ── */
+.records-card{
+  margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px 14px;box-shadow:var(--shadow);
+}
+.records-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.records-head h2{margin:0;font-family:'Gowun Batang',serif;font-size:18px;font-weight:700;color:var(--ink)}
+.records-head h2::before{content:'✦';color:var(--gold);font-size:13px;margin-right:6px;vertical-align:2px}
+.records-count{font-size:12px;color:var(--gold);font-weight:700}
+.records-empty{
+  border:1px dashed var(--line);border-radius:16px;padding:22px 14px;text-align:center;
+  font-size:13.5px;color:var(--ink-2);line-height:1.8;background:#fdfaf3;
+}
+.rec-item{
+  width:100%;display:flex;align-items:center;gap:12px;text-align:left;
+  background:transparent;border:0;border-radius:14px;padding:10px 8px;cursor:pointer;color:inherit;
+  border-bottom:1px dashed var(--line-soft);
+}
+.rec-item:last-child{border-bottom:0}
+.rec-item:hover{background:#faf4e7}
+.rec-date{
+  flex:0 0 auto;width:54px;text-align:center;background:var(--gold-bg);border-radius:12px;padding:5px 0 4px;line-height:1.15;
+}
+.rec-date b{display:block;font-family:'Gowun Batang',serif;font-size:20px;color:var(--navy)}
+.rec-date span{font-size:10.5px;color:var(--ink-2);white-space:nowrap}
+.rec-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.rec-mood{font-size:11px;color:var(--ink-2);display:inline-flex;align-items:center;gap:3px}
+.rec-memo{font-size:14px;color:var(--ink);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-line{font-family:'Gowun Batang',serif;font-size:13.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-chev{color:#c5b8a3;font-size:20px;flex:0 0 auto}
+
+/* ── Footer ── */
+.app-footer{margin-top:26px;text-align:center;color:var(--ink-3);font-size:11.5px;line-height:1.9}
+.app-footer img{height:26px;width:auto;display:block;margin:0 auto 6px;opacity:.9}
+.app-footer b{color:var(--ink-2);font-weight:400}
+
+/* ── Buttons & forms ── */
+.btn{
+  appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:#fffdf8;color:var(--ink);
+  border-radius:12px;padding:9px 15px;font-size:13.5px;cursor:pointer;min-height:42px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s,opacity .15s;
+  font-family:inherit;
+}
+.btn:hover:not(:disabled){background:#faf5ea}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff7e8;font-weight:700}
+.btn.primary:hover:not(:disabled){background:#2a3768}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--red);border-color:#ecc9c2}
+.btn.wide{width:100%;min-height:48px;font-size:15px;border-radius:14px}
+.btn.gcal{
+  background:linear-gradient(135deg,#fbf3df,#f4e7c5);border-color:#e2c98c;color:#765316;font-weight:700;
+}
+.btn.gcal:hover{background:linear-gradient(135deg,#f9efd5,#efdfb4)}
+.link-btn{
+  background:none;border:0;padding:4px 2px;color:var(--ink-3);font-size:12px;text-decoration:underline;
+  text-underline-offset:3px;cursor:pointer;
+}
+.link-btn.danger{color:#b46a5d}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* ── Day bottom sheet ── */
+.sheet-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(44,36,27,.42);opacity:0;transition:opacity .25s}
+.sheet-panel{
+  position:relative;width:100%;max-width:640px;background:var(--card);
+  border-radius:26px 26px 0 0;max-height:92vh;max-height:92dvh;overflow-y:auto;
+  padding:6px 20px calc(22px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -12px 40px rgba(40,28,10,.22);
+  transform:translateY(30px);opacity:0;transition:transform .26s ease,opacity .22s ease;
+  -webkit-overflow-scrolling:touch;
+}
+.sheet-wrap.open .sheet-backdrop{opacity:1}
+.sheet-wrap.open .sheet-panel{transform:none;opacity:1}
+.sheet-handle{width:42px;height:4px;border-radius:99px;background:#d9ccb6;margin:8px auto 12px}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:4px}
+.sheet-head h2{margin:0;font-family:'Gowun Batang',serif;font-size:21px;font-weight:700;color:var(--ink);line-height:1.35}
+.day-holiday{
+  display:inline-block;margin-top:5px;font-size:12px;padding:2px 10px;border-radius:999px;
+  background:#f9ece8;color:#963c32;border:1px solid #f0d6ce;
+}
+.day-holiday.anniv{background:var(--gold-bg);color:#8c6a28;border-color:#ead8b1}
+.close-btn{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fffdf8;color:var(--ink-2);
+  font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0;
+}
+.close-btn:hover{background:#faf5ea}
+.field-label{
+  display:flex;align-items:center;gap:6px;margin:15px 0 6px;font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:.02em;
+}
+.fl-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+textarea{
+  width:100%;border:1px solid var(--line);background:#fffefa;border-radius:14px;
+  padding:11px 13px;font-family:inherit;font-size:15px;line-height:1.6;color:var(--ink);
+  resize:none;min-height:64px;display:block;transition:border-color .15s,box-shadow .15s;
+}
+textarea::placeholder{color:#b9ac9b}
+textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(191,150,70,.16)}
+.mood-chips{display:flex;flex-wrap:wrap;gap:7px}
+.mchip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;
+  font-size:13px;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s;
+}
+.mchip:hover{background:#faf5ea}
+.mchip.active{border-color:var(--gold);background:var(--gold-bg);color:var(--ink);font-weight:700;box-shadow:0 0 0 2px rgba(191,150,70,.14)}
+.sheet-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:18px}
+.saved-hint{font-size:12px;color:var(--green);min-height:16px}
+.sheet-actions .link-btn{margin-left:auto}
+.sheet-note{margin:12px 0 0;font-size:11.5px;color:var(--ink-3);text-align:center}
+
+/* ── Modals ── */
+.modal-wrap{
+  position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;
+  padding:16px;background:rgba(44,36,27,.45);overflow-y:auto;
+}
+.modal-card{
+  position:relative;width:100%;max-width:560px;background:var(--card);border-radius:24px;
+  max-height:92vh;max-height:92dvh;overflow-y:auto;padding:20px 22px 24px;
+  box-shadow:0 24px 60px rgba(30,20,8,.26);-webkit-overflow-scrolling:touch;
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.modal-head h2{margin:0;font-family:'Gowun Batang',serif;font-size:22px;font-weight:700}
+.set-section{padding-top:16px;margin-top:16px;border-top:1px solid var(--line-soft)}
+.set-section:first-of-type{border-top:0;margin-top:6px;padding-top:4px}
+.set-section h3{margin:0 0 6px;font-family:'Gowun Batang',serif;font-size:17px;font-weight:700;color:var(--ink)}
+.set-section h3::before{content:'✦';color:var(--gold);font-size:12px;margin-right:6px;vertical-align:2px}
+.set-desc{margin:6px 0 10px;font-size:12.5px;color:var(--ink-2);line-height:1.72}
+.set-desc code{background:var(--gold-bg);padding:1px 5px;border-radius:5px;font-size:11.5px;word-break:break-all}
+.pin-status{
+  display:inline-block;font-size:12px;padding:4px 11px;border-radius:999px;background:#f1ece2;color:var(--ink-2);margin-bottom:10px;
+}
+.pin-status.on{background:#e8f2ea;color:#356a4b;font-weight:700}
+.pin-form{margin-top:12px;padding:13px 14px;background:#fbf7ee;border:1px solid var(--line-soft);border-radius:16px}
+.pin-form label{display:block;font-size:12px;color:var(--ink-2);margin-bottom:9px}
+.pin-form input{
+  display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:#fff;
+  padding:9px 11px;font-family:inherit;font-size:16px;letter-spacing:.25em;color:var(--ink);
+}
+.pin-form input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(191,150,70,.16)}
+.pin-msg{font-size:12px;color:var(--red);min-height:16px;margin:2px 0 8px}
+.pin-msg.ok{color:var(--green)}
+.pin-change{margin-top:10px;border:1px solid var(--line-soft);border-radius:14px;padding:0 12px;background:#fffef9}
+.pin-change summary{cursor:pointer;font-size:13px;color:var(--ink-2);padding:10px 0;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.pin-change summary::-webkit-details-marker{display:none}
+.pin-change summary::after{content:'▾';color:var(--ink-3);transition:transform .15s}
+.pin-change[open] summary::after{transform:rotate(180deg)}
+.pin-change .pin-form{margin:0 0 12px;padding:10px 12px}
+.drive-box{background:#fbf7ee;border:1px solid var(--line-soft);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.drive-status{display:flex;align-items:center;gap:7px;font-size:14px}
+.drive-status strong{font-weight:700;color:var(--ink)}
+.drive-sub{font-size:12px;color:var(--ink-2);margin:4px 0 10px;line-height:1.6}
+.drive-btns{margin-bottom:10px}
+.check{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2);cursor:pointer}
+.check input{width:16px;height:16px;accent-color:var(--navy)}
+.adv{margin-top:10px;border:1px solid var(--line-soft);border-radius:14px;padding:0 12px;background:#fffef9}
+.adv summary{cursor:pointer;font-size:12.5px;color:var(--ink-2);padding:10px 0}
+.adv .lbl{display:block;font-size:12px;color:var(--ink-2);margin-bottom:4px}
+.text-input{
+  width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 11px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink);margin-bottom:8px;
+}
+.text-input:focus{outline:none;border-color:var(--gold)}
+.adv .hint{font-size:11.5px;color:var(--ink-3);margin:8px 0 12px;line-height:1.6}
+.about{text-align:center;font-size:12px;color:var(--ink-3);line-height:1.8}
+.about img{height:28px;display:block;margin:0 auto 8px}
+.about b{color:var(--ink-2)}
+
+/* ── Welcome ── */
+.welcome-card{max-width:440px;text-align:center;padding:28px 24px 26px}
+.welcome-logo{height:62px;width:auto;display:block;margin:0 auto 10px}
+.welcome-kicker{font-size:11.5px;letter-spacing:.24em;color:var(--gold);font-weight:700}
+.welcome-card h2{margin:6px 0 10px;font-family:'Gowun Batang',serif;font-size:24px;line-height:1.42;color:var(--navy)}
+.welcome-card p{margin:0 0 12px;font-size:13.5px;color:var(--ink-2);line-height:1.75}
+.welcome-list{list-style:none;margin:0 0 18px;padding:12px 14px;text-align:left;background:#fbf7ee;border:1px solid var(--line-soft);border-radius:16px;font-size:12.5px;color:var(--ink-2);line-height:1.9}
+.welcome-list li{padding-left:16px;position:relative}
+.welcome-list li::before{content:'✦';position:absolute;left:0;top:0;color:var(--gold);font-size:10px}
+.welcome-list b{color:var(--ink)}
+
+/* ── Lightbox ── */
+.lightbox .modal-card{max-width:640px;padding:10px;background:#fffdf8}
+.lightbox img{width:100%;height:auto;max-height:76vh;object-fit:contain;border-radius:16px;display:block;background:#f1e8d8}
+.lightbox-close{position:absolute;top:16px;right:16px;z-index:2;background:rgba(255,253,248,.92)}
+.lightbox-cap{font-family:'Gowun Batang',serif;font-size:13.5px;color:var(--ink-2);text-align:center;padding:10px 8px 4px}
+
+/* ── Lock screen ── */
+.lock-screen{
+  position:fixed;inset:0;z-index:90;overflow-y:auto;
+  background:radial-gradient(120% 90% at 50% 0%, #fffaf0 0%, #f8f2e7 45%, #efe5d3 100%);
+  display:flex;align-items:center;justify-content:center;padding:24px 18px;
+}
+.lock-card{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.lock-logo{height:74px;width:auto;display:block;margin-bottom:10px}
+.lock-title{font-family:'Gowun Batang',serif;font-size:20px;font-weight:700;color:var(--navy);line-height:1.4}
+.lock-sub{font-size:12.5px;color:var(--ink-3);margin-top:4px}
+.lock-dots{display:flex;gap:14px;margin:22px 0 8px}
+.lock-dots span{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;transition:background .12s,transform .12s}
+.lock-dots span.on{background:var(--navy);border-color:var(--navy);transform:scale(1.08)}
+.lock-msg{min-height:22px;font-size:12.5px;color:var(--red);line-height:1.5;margin-bottom:8px}
+.keypad{display:grid;grid-template-columns:repeat(3,74px);gap:12px;justify-content:center;margin-bottom:14px}
+.keypad button{
+  width:74px;height:74px;border-radius:50%;border:1px solid var(--line);background:#fffdf8;
+  font-family:'Gowun Batang',serif;font-size:25px;color:var(--ink);cursor:pointer;
+  box-shadow:0 4px 12px rgba(80,60,30,.07);transition:transform .08s,background .12s;
+  display:flex;align-items:center;justify-content:center;padding:0;
+}
+.keypad button:active{transform:scale(.94);background:var(--gold-bg)}
+.keypad button.key-fn{font-size:17px;color:var(--ink-2);background:#f6f0e4}
+.keypad.disabled{opacity:.45;pointer-events:none}
+.lock-card.shake{animation:shake .32s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+.forgot-box{margin-top:12px;background:#fbf7ee;border:1px solid var(--line-soft);border-radius:14px;padding:12px 14px;font-size:12px;color:var(--ink-2);line-height:1.7}
+.forgot-box p{margin:0 0 10px}
+
+/* ── Toast ── */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);
+  background:rgba(44,36,27,.93);color:#fff8ea;padding:11px 18px;border-radius:999px;
+  font-size:13px;z-index:130;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  max-width:88vw;text-align:center;line-height:1.45;box-shadow:0 10px 28px rgba(20,12,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── Desktop sheet ── */
+@media (min-width:760px){
+  .sheet-wrap{align-items:center;padding:24px}
+  .sheet-panel{border-radius:26px;max-width:600px;max-height:88vh;padding:8px 26px 24px}
+  .sheet-handle{display:none}
+  .sheet-head{margin-top:14px}
+}
+
+/* ── Tablet / phone ── */
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .hero-art{height:auto;min-height:0;aspect-ratio:4/3;max-height:360px}
+}
+@media (max-width:560px){
+  .app-shell{padding:0 12px 36px}
+  .brand-text strong{font-size:14px}
+  .brand-logo{height:30px}
+  .status-pill{max-width:118px;font-size:10.5px;padding:5px 9px}
+  .icon-btn{width:35px;height:35px}
+  .topbar{gap:6px}
+  .hero{border-radius:22px}
+  .hero-text{padding:16px 16px 18px;gap:12px}
+  .hero-title h1{font-size:36px}
+  .virtue-head strong{font-size:20px}
+  .virtue-card p{font-size:14px}
+  .cal-card{padding:11px 8px 12px;border-radius:20px}
+  .cal-grid{gap:2px;margin-top:8px}
+  .cell{min-height:60px;padding:6px 1px 4px;border-radius:11px}
+  .dnum{width:26px;height:26px;font-size:15.5px}
+  .hname{font-size:8.5px}
+  .dot{width:6px;height:6px;top:5px;right:5px}
+  .records-card{padding:14px 12px 12px}
+  .modal-card{padding:18px 16px 22px;border-radius:22px}
+  .keypad{grid-template-columns:repeat(3,68px);gap:10px}
+  .keypad button{width:68px;height:68px;font-size:23px}
+}
+@media (max-width:390px){
+  .brand-text span{display:none}
+  .brand-text strong{font-size:13.5px}
+  .status-pill{max-width:112px;font-size:10px;padding:5px 8px}
+  .cell{min-height:56px}
+  .hname{font-size:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell" id="appShell">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="assets/logo_shield.webp" alt="더빛광교태권도장 방패 로고">
+      <div class="brand-text">
+        <strong>더빛광교태권도장</strong>
+        <span>2027 가족 달력</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="status-pill" id="statusPill" title="저장 상태">
+        <span class="status-dot" id="topDot"></span><span id="statusText">이 기기에만 저장 중</span>
+      </button>
+      <button type="button" class="icon-btn" id="lockBtn" aria-label="달력 잠그기" title="잠그기" hidden>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="settingsBtn" aria-label="설정 열기" title="설정">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6h.01A1.7 1.7 0 0 0 10 3.04V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.01a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.03z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <nav class="month-pills" id="monthPills" aria-label="월 선택"></nav>
+
+    <section class="hero" aria-label="이달의 그림과 이야기">
+      <button type="button" class="hero-art" id="heroArtBtn" aria-label="이달의 그림 크게 보기">
+        <img id="heroImg" src="assets/month-01.webp" alt="">
+      </button>
+      <div class="hero-text">
+        <div class="hero-nav">
+          <button type="button" class="nav-btn" id="prevMonth" aria-label="이전 달">‹</button>
+          <div class="hero-title">
+            <span class="hero-year">2027 · 정미년</span>
+            <h1><span id="heroMonth">1월</span><button type="button" class="today-btn" id="todayBtn" hidden>오늘</button></h1>
+          </div>
+          <button type="button" class="nav-btn" id="nextMonth" aria-label="다음 달">›</button>
+        </div>
+        <div class="virtue-card">
+          <span class="virtue-label">이달의 빛나는 마음</span>
+          <div class="virtue-head"><span class="virtue-star" aria-hidden="true">✦</span><strong id="virtueTitle">시작</strong></div>
+          <p id="virtueQuote"></p>
+          <div class="virtue-sign">— 더빛광교태권도장 드림</div>
+        </div>
+        <div class="month-holidays" id="monthHolidays"></div>
+      </div>
+    </section>
+
+    <section class="cal-card" aria-label="2027년 달력">
+      <div class="weekdays" aria-hidden="true">
+        <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span><i class="lg-dot"></i>기록이 있는 날</span>
+        <span><i class="lg-hol"></i>공휴일 · 대체공휴일</span>
+        <span><i class="lg-today"></i>오늘</span>
+      </div>
+    </section>
+
+    <section class="records-card" aria-label="이달의 기록">
+      <div class="records-head">
+        <h2>이달의 기록</h2>
+        <span class="records-count" id="recordsCount"></span>
+      </div>
+      <div id="recordsList"></div>
+    </section>
+
+    <footer class="app-footer">
+      <img src="assets/logo_gold.webp" alt="더빛광교태권도장 TLG">
+      <b>2027년 새해, 더빛광교태권도장이 부모님께 드리는 선물</b><br>
+      모든 기록은 이 기기와 부모님의 구글 드라이브에만 보관됩니다.
+    </footer>
+  </main>
+</div>
+
+<!-- ── 날짜별 기록 시트 ── -->
+<div class="sheet-wrap" id="dayWrap" hidden>
+  <div class="sheet-backdrop" id="dayBackdrop"></div>
+  <section class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="dayTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div>
+        <h2 id="dayTitle"></h2>
+        <span class="day-holiday" id="dayHoliday" hidden></span>
+      </div>
+      <button type="button" class="close-btn" id="dayClose" aria-label="닫기">✕</button>
+    </div>
+
+    <label class="field-label" for="memoInput"><span class="fl-dot"></span>오늘 일정 · 메모</label>
+    <textarea id="memoInput" rows="3" maxlength="1000" placeholder="예: 도장 가는 날, 할머니 생신, 병원 예약…"></textarea>
+
+    <label class="field-label" for="lineInput"><span class="fl-dot"></span>우리 아이 · 가족 한 줄 기록</label>
+    <textarea id="lineInput" rows="2" maxlength="500" placeholder="예: 오늘 아이가 처음으로 앞차기를 성공했어요. / 가족 모두 건강해서 고마운 하루"></textarea>
+
+    <div class="field-label"><span class="fl-dot"></span>오늘의 마음</div>
+    <div class="mood-chips" id="moodChips"></div>
+
+    <div class="sheet-actions">
+      <button type="button" class="btn gcal" id="gcalBtn">📅 구글 캘린더에 일정 추가</button>
+      <span class="saved-hint" id="savedHint" aria-live="polite"></span>
+      <button type="button" class="link-btn danger" id="deleteBtn">이 날 기록 지우기</button>
+    </div>
+    <p class="sheet-note">이 기록은 이 기기와 부모님의 구글 드라이브에만 저장돼요.</p>
+  </section>
+</div>
+
+<!-- ── 설정 ── -->
+<div class="modal-wrap" id="settingsWrap" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-head">
+      <h2 id="settingsTitle">설정</h2>
+      <button type="button" class="close-btn" id="settingsClose" aria-label="설정 닫기">✕</button>
+    </div>
+
+    <section class="set-section">
+      <h3>개인 잠금 (비밀번호)</h3>
+      <p class="set-desc">부모님만 열어볼 수 있도록 4~6자리 숫자 비밀번호를 설정할 수 있어요. 비밀번호는 되돌릴 수 없는 암호(해시)로 바뀌어 이 기기와 부모님 드라이브에만 저장돼요.</p>
+      <div class="pin-status" id="pinStatus">개인 잠금이 꺼져 있어요</div>
+      <div id="pinOffBox">
+        <button type="button" class="btn primary" id="pinEnableBtn">비밀번호 설정</button>
+      </div>
+      <form id="pinSetForm" class="pin-form" hidden novalidate>
+        <label>새 비밀번호 (4~6자리 숫자)
+          <input id="pinNew" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password">
+        </label>
+        <label>새 비밀번호 한 번 더
+          <input id="pinNew2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password">
+        </label>
+        <div class="pin-msg" id="pinMsg1" role="alert"></div>
+        <div class="row">
+          <button type="submit" class="btn primary">잠금 켜기</button>
+          <button type="button" class="btn ghost" id="pinSetCancel">취소</button>
+        </div>
+      </form>
+      <div id="pinOnBox" hidden>
+        <button type="button" class="btn primary" id="pinNowLockBtn">지금 잠그기</button>
+        <details class="pin-change">
+          <summary>비밀번호 변경</summary>
+          <form id="pinChangeForm" class="pin-form" novalidate>
+            <label>현재 비밀번호
+              <input id="pinCur" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off">
+            </label>
+            <label>새 비밀번호 (4~6자리 숫자)
+              <input id="pinChgNew" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password">
+            </label>
+            <label>새 비밀번호 한 번 더
+              <input id="pinChgNew2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password">
+            </label>
+            <div class="pin-msg" id="pinMsg2" role="alert"></div>
+            <button type="submit" class="btn primary">비밀번호 바꾸기</button>
+          </form>
+        </details>
+        <details class="pin-change">
+          <summary>잠금 끄기</summary>
+          <form id="pinDisableForm" class="pin-form" novalidate>
+            <label>현재 비밀번호
+              <input id="pinDisCur" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off">
+            </label>
+            <div class="pin-msg" id="pinMsg3" role="alert"></div>
+            <button type="submit" class="btn ghost danger">잠금 끄기</button>
+          </form>
+        </details>
+      </div>
+    </section>
+
+    <section class="set-section">
+      <h3>구글 드라이브 백업</h3>
+      <div class="drive-box">
+        <div class="drive-status"><span class="status-dot" id="driveDot"></span><strong id="driveStatusText">이 기기에만 저장 중</strong></div>
+        <div class="drive-sub" id="driveSubText"></div>
+        <div class="row drive-btns">
+          <button type="button" class="btn primary" id="connectBtn">구글 드라이브 연결</button>
+          <button type="button" class="btn" id="restoreBtn">드라이브에서 불러오기</button>
+          <button type="button" class="btn ghost" id="disconnectBtn" hidden>연결 해제</button>
+        </div>
+        <label class="check"><input type="checkbox" id="autoSyncCheck" checked> 기록을 저장할 때마다 드라이브에 자동 백업</label>
+      </div>
+      <p class="set-desc">연결하면 부모님 <b>본인 구글 드라이브</b>에 <code>더빛광교태권도장_2027_가족달력.json</code> 파일 하나가 만들어져요. 이 앱이 만든 파일만 다룰 수 있는 권한(<code>drive.file</code>)만 사용하며, 도장과 관장님은 기록을 볼 수 없어요.</p>
+      <details class="adv" id="clientDetails">
+        <summary>고급 · 구글 클라이언트 ID</summary>
+        <label class="lbl" for="clientIdInput">OAuth 클라이언트 ID</label>
+        <input type="text" id="clientIdInput" class="text-input" placeholder="1234567890-xxxx.apps.googleusercontent.com" spellcheck="false" autocomplete="off">
+        <div class="row"><button type="button" class="btn" id="clientIdSaveBtn">저장</button></div>
+        <p class="hint" id="clientIdHint">보통은 앱에 미리 설정되어 있어요. 주소 끝에 <code>?client_id=...</code> 로도 넣을 수 있어요.</p>
+      </details>
+    </section>
+
+    <section class="set-section">
+      <h3>파일로 보관하기</h3>
+      <p class="set-desc">구글 연결 없이도 기록을 파일 하나로 내려받아 보관하거나, 다른 기기에서 불러올 수 있어요.</p>
+      <div class="row">
+        <button type="button" class="btn" id="exportBtn">⬇ 백업 파일 내려받기</button>
+        <button type="button" class="btn" id="importBtn">⬆ 백업 파일 불러오기</button>
+      </div>
+    </section>
+
+    <section class="set-section about">
+      <img src="assets/logo_gold.webp" alt="더빛광교태권도장 TLG">
+      <p><b>2027 더빛광교태권도장 가족 달력</b><br>부모님께 드리는 새해 선물입니다. 모든 기록은 이 브라우저와 부모님의 구글 드라이브에만 저장되며, 어떤 서버로도 전송되지 않아요.</p>
+    </section>
+  </div>
+</div>
+
+<!-- ── 첫 인사 ── -->
+<div class="modal-wrap" id="welcomeWrap" hidden>
+  <div class="modal-card welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <img src="assets/logo_shield.webp" alt="더빛광교태권도장" class="welcome-logo">
+    <div class="welcome-kicker">2027 · 정미년</div>
+    <h2 id="welcomeTitle">부모님께 드리는<br>새해 선물</h2>
+    <p>더빛광교태권도장이 정성껏 그린 그림과 함께 2027년을 채워 드려요. 날짜를 누르면 그날의 일정과 우리 가족의 한 줄 기록을 남길 수 있어요.</p>
+    <ul class="welcome-list">
+      <li>모든 기록은 <b>이 기기와 부모님 구글 드라이브</b>에만 저장돼요</li>
+      <li>도장과 관장님은 기록을 <b>볼 수 없어요</b></li>
+      <li>설정에서 <b>개인 비밀번호(PIN)</b>로 잠글 수 있어요</li>
+    </ul>
+    <button type="button" class="btn primary wide" id="welcomeStart">달력 열어보기</button>
+  </div>
+</div>
+
+<!-- ── 그림 크게 보기 ── -->
+<div class="modal-wrap lightbox" id="lightboxWrap" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="이달의 그림">
+    <button type="button" class="close-btn lightbox-close" id="lightboxClose" aria-label="닫기">✕</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-cap" id="lightboxCap"></div>
+  </div>
+</div>
+
+<!-- ── 잠금 화면 ── -->
+<div class="lock-screen" id="lockScreen" hidden>
+  <div class="lock-card" id="lockCard">
+    <img class="lock-logo" src="assets/logo_shield.webp" alt="더빛광교태권도장">
+    <div class="lock-title">더빛광교태권도장<br>2027 가족 달력</div>
+    <div class="lock-sub">부모님만 볼 수 있는 비밀 달력이에요</div>
+    <div class="lock-dots" id="lockDots" aria-hidden="true"></div>
+    <div class="lock-msg" id="lockMsg" role="alert"></div>
+    <div class="keypad" id="keypad">
+      <button type="button" data-key="1">1</button>
+      <button type="button" data-key="2">2</button>
+      <button type="button" data-key="3">3</button>
+      <button type="button" data-key="4">4</button>
+      <button type="button" data-key="5">5</button>
+      <button type="button" data-key="6">6</button>
+      <button type="button" data-key="7">7</button>
+      <button type="button" data-key="8">8</button>
+      <button type="button" data-key="9">9</button>
+      <button type="button" data-key="clear" class="key-fn" aria-label="입력 지우기">C</button>
+      <button type="button" data-key="0">0</button>
+      <button type="button" data-key="back" class="key-fn" aria-label="한 글자 지우기">⌫</button>
+    </div>
+    <button type="button" class="link-btn" id="forgotBtn">비밀번호가 기억나지 않아요</button>
+    <div class="forgot-box" id="forgotBox" hidden>
+      <p>비밀번호는 부모님만 알고 있어요. 잊으셨다면 이 기기의 달력 기록을 지우고 처음부터 다시 시작할 수 있어요.<br>(구글 드라이브에 백업해 둔 파일은 그대로 남아 있어요.)</p>
+      <button type="button" class="btn danger" id="resetAllBtn">이 기기의 기록 지우고 다시 시작</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+
+<script>
+(function(){
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════
+   더빛광교태권도장 2027 가족 달력 — 100% 브라우저에서만 동작하는 정적 앱
+   · 서버 없음 · 모든 기록은 이 브라우저(localStorage)와
+     부모님 본인 구글 드라이브(drive.file)에만 저장됩니다.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ▼▼▼ 배포할 때 여기에 구글 OAuth 클라이언트 ID를 넣어 주세요 ▼▼▼
+   예: var GOOGLE_CLIENT_ID = '123456789012-abc.apps.googleusercontent.com';
+   (주소 끝에 ?client_id=... 또는 설정 화면의 '고급'에서도 넣을 수 있어요) */
+var GOOGLE_CLIENT_ID = '658298277453-5romejcbh0s4a4mnunq9vgalu67vkrb5.apps.googleusercontent.com';
+
+var GOOGLE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+var DRIVE_FILE_NAME = '더빛광교태권도장_2027_가족달력.json';
+var STORAGE_KEY = 'thelight-2027-calendar-v1';
+var APP_ID = 'thelight-2027-calendar';
+var YEAR = 2027;
+
+/* ─────────── 2027년 달마다의 빛나는 마음 ─────────── */
+var MONTHS = [
+  { month:1,  theme:'새해의 첫 걸음', virtue:'시작',  quote:'작은 빛 하나가 새해를 환하게 밝힙니다.\n올 한 해도 아이의 걸음마다 따뜻한 빛이 함께하기를.', img:'assets/month-01.webp', pos:'50% 55%' },
+  { month:2,  theme:'설날의 큰 절',   virtue:'예의',  quote:'고개 숙여 인사하는 마음,\n그 예절이 아이를 더 단단하게 자라게 합니다.', img:'assets/month-02.webp', pos:'55% 50%' },
+  { month:3,  theme:'새 학기',        virtue:'인내',  quote:'천천히 쌓은 땀은 반드시 빛납니다.\n새 학기, 한 걸음씩 함께 가요.', img:'assets/month-03.webp', pos:'50% 42%' },
+  { month:4,  theme:'봄꽃처럼',       virtue:'존중',  quote:'서로의 다름을 알아보는 마음이\n우리를 더 넓은 세상으로 이끌습니다.', img:'assets/month-04.webp', pos:'50% 45%' },
+  { month:5,  theme:'가정의 달',      virtue:'효',    quote:'감사하는 마음은 가족을 더 따뜻하게 만듭니다.\n고맙습니다, 우리 가족.', img:'assets/month-05.webp', pos:'50% 55%' },
+  { month:6,  theme:'초록빛 에너지',  virtue:'용기',  quote:'한 걸음 더 내딛는 작은 용기가\n아이를 크게 자라게 합니다.', img:'assets/month-06.webp', pos:'50% 45%' },
+  { month:7,  theme:'여름의 중심',    virtue:'절제',  quote:'멈출 줄 아는 힘이 진짜 힘입니다.\n마음의 중심을 지켜 가요.', img:'assets/month-07.webp', pos:'50% 55%' },
+  { month:8,  theme:'태극기 아래',    virtue:'책임',  quote:'맡은 일을 끝까지 해내는 어깨,\n그 책임감이 아이의 빛이 됩니다.', img:'assets/month-08.webp', pos:'52% 45%' },
+  { month:9,  theme:'보름달처럼',     virtue:'나눔',  quote:'나눌수록 더 커지는 것이 마음입니다.\n풍성한 한가위 보내세요.', img:'assets/month-09.webp', pos:'50% 55%' },
+  { month:10, theme:'단풍길',         virtue:'집중',  quote:'한 곳을 바라보는 집중의 힘,\n가을 하늘처럼 맑고 깊게.', img:'assets/month-10.webp', pos:'50% 50%' },
+  { month:11, theme:'고요한 저녁',    virtue:'배려',  quote:'먼저 살피는 따뜻한 배려가\n추운 계절을 포근하게 만듭니다.', img:'assets/month-11.webp', pos:'50% 50%' },
+  { month:12, theme:'별빛 같은 겨울', virtue:'감사',  quote:'한 해 동안 참 고마웠습니다.\n내년에도 우리 아이의 빛을 함께 응원해요.', img:'assets/month-12.webp', pos:'50% 55%' }
+];
+
+/* ─────────── 2027년 대한민국 공휴일 (우주항공청 「2027년 월력요항」, 2026-06-29 발표 기준) ─────────── */
+var HOLIDAYS = {
+  '2027-01-01': { name:'신정', short:'신정', type:'holiday' },
+  '2027-02-06': { name:'설날 연휴', short:'설 연휴', type:'holiday' },
+  '2027-02-07': { name:'설날', short:'설날', type:'holiday' },
+  '2027-02-08': { name:'설날 연휴', short:'설 연휴', type:'holiday' },
+  '2027-02-09': { name:'대체공휴일(설날)', short:'대체', type:'substitute' },
+  '2027-03-01': { name:'삼일절', short:'삼일절', type:'holiday' },
+  '2027-05-01': { name:'노동절', short:'노동절', type:'holiday' },
+  '2027-05-03': { name:'대체공휴일(노동절)', short:'대체', type:'substitute' },
+  '2027-05-05': { name:'어린이날', short:'어린이날', type:'holiday' },
+  '2027-05-13': { name:'부처님오신날', short:'부처님', type:'holiday' },
+  '2027-06-06': { name:'현충일', short:'현충일', type:'holiday' },
+  '2027-07-17': { name:'제헌절', short:'제헌절', type:'holiday' },
+  '2027-07-19': { name:'대체공휴일(제헌절)', short:'대체', type:'substitute' },
+  '2027-08-15': { name:'광복절', short:'광복절', type:'holiday' },
+  '2027-08-16': { name:'대체공휴일(광복절)', short:'대체', type:'substitute' },
+  '2027-09-14': { name:'추석 연휴', short:'추석 연휴', type:'holiday' },
+  '2027-09-15': { name:'추석', short:'추석', type:'holiday' },
+  '2027-09-16': { name:'추석 연휴', short:'추석 연휴', type:'holiday' },
+  '2027-10-03': { name:'개천절', short:'개천절', type:'holiday' },
+  '2027-10-04': { name:'대체공휴일(개천절)', short:'대체', type:'substitute' },
+  '2027-10-09': { name:'한글날', short:'한글날', type:'holiday' },
+  '2027-10-11': { name:'대체공휴일(한글날)', short:'대체', type:'substitute' },
+  '2027-12-25': { name:'성탄절', short:'성탄절', type:'holiday' },
+  '2027-12-27': { name:'대체공휴일(성탄절)', short:'대체', type:'substitute' }
+};
+
+/* ─────────── 따뜻한 기념일 (빨간 날 아님 · 한국천문연구원 2027 달력자료 기준) ─────────── */
+var ANNIVS = {
+  '2027-02-21': { name:'정월대보름', short:'대보름' },
+  '2027-04-05': { name:'식목일', short:'식목일' },
+  '2027-04-06': { name:'한식', short:'한식' },
+  '2027-05-08': { name:'어버이날', short:'어버이날' },
+  '2027-05-15': { name:'스승의날', short:'스승의날' },
+  '2027-06-09': { name:'단오', short:'단오' },
+  '2027-08-08': { name:'칠석', short:'칠석' },
+  '2027-12-22': { name:'동지', short:'동지' }
+};
+
+var MOODS = [
+  { id:'thanks', emoji:'☀️', label:'감사', color:'#d9a441' },
+  { id:'flutter', emoji:'🌸', label:'설렘', color:'#df96a6' },
+  { id:'strong', emoji:'💪', label:'힘찬', color:'#5b80b3' },
+  { id:'calm',  emoji:'🍀', label:'평온', color:'#7ba37c' },
+  { id:'proud', emoji:'✨', label:'뿌듯', color:'#c9a24b' },
+  { id:'cozy',  emoji:'🌙', label:'포근', color:'#8a79ab' }
+];
+
+var DOW_KO = ['일','월','화','수','목','금','토'];
+
+/* ─────────── DOM ─────────── */
+function $(id){ return document.getElementById(id); }
+
+var appShell = $('appShell');
+var statusPill = $('statusPill'), statusText = $('statusText'), topDot = $('topDot');
+var lockBtn = $('lockBtn'), settingsBtn = $('settingsBtn');
+var monthPills = $('monthPills');
+var prevMonthBtn = $('prevMonth'), nextMonthBtn = $('nextMonth');
+var heroMonth = $('heroMonth'), todayBtn = $('todayBtn');
+var heroImg = $('heroImg'), heroArtBtn = $('heroArtBtn');
+var virtueTitle = $('virtueTitle'), virtueQuote = $('virtueQuote'), monthHolidays = $('monthHolidays');
+var calGrid = $('calGrid');
+var recordsList = $('recordsList'), recordsCount = $('recordsCount');
+
+var dayWrap = $('dayWrap'), dayBackdrop = $('dayBackdrop'), dayTitle = $('dayTitle'), dayHoliday = $('dayHoliday');
+var dayClose = $('dayClose'), memoInput = $('memoInput'), lineInput = $('lineInput');
+var moodChips = $('moodChips'), gcalBtn = $('gcalBtn'), savedHint = $('savedHint'), deleteBtn = $('deleteBtn');
+
+var settingsWrap = $('settingsWrap'), settingsClose = $('settingsClose');
+var pinStatus = $('pinStatus'), pinOffBox = $('pinOffBox'), pinEnableBtn = $('pinEnableBtn');
+var pinSetForm = $('pinSetForm'), pinNew = $('pinNew'), pinNew2 = $('pinNew2'), pinMsg1 = $('pinMsg1'), pinSetCancel = $('pinSetCancel');
+var pinOnBox = $('pinOnBox'), pinNowLockBtn = $('pinNowLockBtn');
+var pinChangeForm = $('pinChangeForm'), pinCur = $('pinCur'), pinChgNew = $('pinChgNew'), pinChgNew2 = $('pinChgNew2'), pinMsg2 = $('pinMsg2');
+var pinDisableForm = $('pinDisableForm'), pinDisCur = $('pinDisCur'), pinMsg3 = $('pinMsg3');
+
+var driveDot = $('driveDot'), driveStatusText = $('driveStatusText'), driveSubText = $('driveSubText');
+var connectBtn = $('connectBtn'), restoreBtn = $('restoreBtn'), disconnectBtn = $('disconnectBtn');
+var autoSyncCheck = $('autoSyncCheck'), clientDetails = $('clientDetails');
+var clientIdInput = $('clientIdInput'), clientIdSaveBtn = $('clientIdSaveBtn'), clientIdHint = $('clientIdHint');
+
+var exportBtn = $('exportBtn'), importBtn = $('importBtn'), importFile = $('importFile');
+
+var welcomeWrap = $('welcomeWrap'), welcomeStart = $('welcomeStart');
+var lightboxWrap = $('lightboxWrap'), lightboxImg = $('lightboxImg'), lightboxCap = $('lightboxCap'), lightboxClose = $('lightboxClose');
+
+var lockScreen = $('lockScreen'), lockCard = $('lockCard'), lockDots = $('lockDots'), lockMsg = $('lockMsg');
+var keypad = $('keypad'), forgotBtn = $('forgotBtn'), forgotBox = $('forgotBox'), resetAllBtn = $('resetAllBtn');
+
+var toastEl = $('toast');
+
+/* ─────────── 상태 ─────────── */
+var state = null;
+var currentMonth = 1;
+var selectedDate = null;
+var todayStr = null;
+var editDirty = false;
+var editSaveTimer = null;
+var syncTimer = null;
+var toastTimer = null;
+
+/* 구글 드라이브 (토큰은 메모리에만 보관) */
+var googleToken = null;
+var googleTokenExp = 0;
+var driveConnected = false;
+var tokenClient = null;
+var syncing = false;
+var connecting = false;
+
+/* 잠금 */
+var unlocked = true;
+var lockEntry = '';
+var lockAttempts = 0;
+var lockoutUntil = 0;
+var lockoutTimer = null;
+var hiddenAt = 0;
+
+/* ─────────── 유틸 ─────────── */
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+  });
+}
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function fmtDate(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function parseDate(dateStr){ return new Date(dateStr + 'T00:00:00'); }
+function fmtDateTime(iso){
+  try{
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return '';
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }catch(e){ return ''; }
+}
+function hasContent(r){
+  return !!(r && ((r.memo && r.memo.trim()) || (r.line && r.line.trim()) || r.mood));
+}
+function findMood(id){
+  for(var i = 0; i < MOODS.length; i++){ if(MOODS[i].id === id) return MOODS[i]; }
+  return null;
+}
+
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2800);
+}
+
+/* ─────────── 저장 상태 ─────────── */
+function defaultState(){
+  return {
+    app: APP_ID, version: 1, updatedAt: null,
+    records: {},
+    settings: {
+      pinEnabled: false, pinAlgo: '', pinSalt: '', pinHash: '', pinLength: 4,
+      googleClientId: '', everConnected: false, autoSync: true, welcomed: false
+    },
+    lastSyncedAt: null, driveFileId: null
+  };
+}
+
+function normalizeState(raw){
+  var s = defaultState();
+  if(!raw || typeof raw !== 'object') return s;
+
+  var recs = (raw.records && typeof raw.records === 'object') ? raw.records : {};
+  Object.keys(recs).forEach(function(k){
+    if(!/^2027-\d{2}-\d{2}$/.test(k)) return;
+    var kd = parseDate(k);
+    if(isNaN(kd.getTime()) || fmtDate(kd) !== k) return;
+    var r = recs[k];
+    if(!r || typeof r !== 'object') return;
+    var memo = typeof r.memo === 'string' ? r.memo : '';
+    var line = typeof r.line === 'string' ? r.line : '';
+    var mood = typeof r.mood === 'string' ? r.mood : '';
+    if(mood && !findMood(mood)) mood = '';
+    if(!memo.trim() && !line.trim() && !mood) return;
+    s.records[k] = { memo: memo, line: line, mood: mood, updatedAt: typeof r.updatedAt === 'string' ? r.updatedAt : '' };
+  });
+
+  var st = (raw.settings && typeof raw.settings === 'object') ? raw.settings : {};
+  var pin = (raw.pin && typeof raw.pin === 'object') ? raw.pin : {};
+  s.settings.pinEnabled = (pin.enabled !== undefined && pin.enabled !== null) ? !!pin.enabled : !!st.pinEnabled;
+  s.settings.pinAlgo = pin.algo || st.pinAlgo || '';
+  s.settings.pinSalt = pin.salt || st.pinSalt || '';
+  s.settings.pinHash = pin.hash || st.pinHash || '';
+  s.settings.pinLength = Number(pin.length || st.pinLength) || 4;
+  s.settings.googleClientId = typeof st.googleClientId === 'string' ? st.googleClientId : '';
+  s.settings.everConnected = !!st.everConnected;
+  s.settings.autoSync = (st.autoSync !== false);
+  s.settings.welcomed = !!st.welcomed;
+  if(!s.settings.pinHash || !s.settings.pinSalt) s.settings.pinEnabled = false;
+
+  s.updatedAt = typeof raw.updatedAt === 'string' ? raw.updatedAt : null;
+  s.lastSyncedAt = typeof raw.lastSyncedAt === 'string' ? raw.lastSyncedAt : (typeof st.lastSyncedAt === 'string' ? st.lastSyncedAt : null);
+  s.driveFileId = typeof raw.driveFileId === 'string' ? raw.driveFileId : null;
+  return s;
+}
+
+function loadState(){
+  try{
+    var txt = localStorage.getItem(STORAGE_KEY);
+    if(!txt) return defaultState();
+    return normalizeState(JSON.parse(txt));
+  }catch(e){
+    return defaultState();
+  }
+}
+
+function persist(opts){
+  opts = opts || {};
+  if(opts.touch !== false) state.updatedAt = new Date().toISOString();
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }catch(e){
+    toast('이 브라우저의 저장 공간이 부족해요. 설정에서 백업 파일을 꼭 내려받아 주세요.');
+  }
+  updateStatusUI();
+  if(opts.sync !== false) scheduleAutoSync();
+}
+
+function backupPayload(){
+  return {
+    app: APP_ID, version: 1, calendar: '2027 더빛광교태권도장 가족 달력',
+    exportedAt: new Date().toISOString(),
+    updatedAt: state.updatedAt || new Date().toISOString(),
+    records: state.records,
+    pin: {
+      enabled: !!state.settings.pinEnabled,
+      algo: state.settings.pinAlgo || '',
+      salt: state.settings.pinSalt || '',
+      hash: state.settings.pinHash || '',
+      length: state.settings.pinLength || 4
+    },
+    lastSyncedAt: state.lastSyncedAt || null
+  };
+}
+
+function mergeStates(base, rawRemote){
+  var r = normalizeState(rawRemote);
+  var out = JSON.parse(JSON.stringify(base));
+  if(!out.settings) out.settings = defaultState().settings;
+  if(!out.records) out.records = {};
+
+  Object.keys(r.records).forEach(function(d){
+    var a = out.records[d], b = r.records[d];
+    if(!a || String(b.updatedAt || '') > String(a.updatedAt || '')) out.records[d] = b;
+  });
+
+  if(!out.settings.pinEnabled && r.settings.pinEnabled){
+    out.settings.pinEnabled = true;
+    out.settings.pinAlgo = r.settings.pinAlgo;
+    out.settings.pinSalt = r.settings.pinSalt;
+    out.settings.pinHash = r.settings.pinHash;
+    out.settings.pinLength = r.settings.pinLength;
+  }
+  out.settings.welcomed = !!(out.settings.welcomed || r.settings.welcomed);
+  out.settings.everConnected = !!(out.settings.everConnected || r.settings.everConnected);
+  return out;
+}
+
+/* ─────────── PIN 해시 (SHA-256 + 소금값) ─────────── */
+function randomSalt(){
+  var a = new Uint8Array(16), i;
+  if(window.crypto && window.crypto.getRandomValues){
+    window.crypto.getRandomValues(a);
+  }else{
+    for(i = 0; i < 16; i++) a[i] = Math.floor(Math.random() * 256);
+  }
+  var out = '';
+  for(i = 0; i < 16; i++) out += (a[i] < 16 ? '0' : '') + a[i].toString(16);
+  return out;
+}
+
+function hashPin(pin, salt){
+  var text = 'thelight-2027|' + salt + '|' + pin;
+  if(window.crypto && window.crypto.subtle && window.crypto.subtle.digest && window.TextEncoder){
+    var data = new TextEncoder().encode(text);
+    return window.crypto.subtle.digest('SHA-256', data).then(function(buf){
+      var bytes = new Uint8Array(buf), hex = '';
+      for(var i = 0; i < bytes.length; i++) hex += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16);
+      return 'sha256$' + hex;
+    });
+  }
+  /* file:// 로 직접 열었을 때처럼 Web Crypto가 없는 환경의 대체 해시 (반복 FNV) */
+  var h1 = 0x811c9dc5, h2 = 0x01000193;
+  for(var r = 0; r < 20000; r++){
+    for(var k = 0; k < text.length; k++){
+      var c = text.charCodeAt(k);
+      h1 = Math.imul(h1 ^ c, 16777619) >>> 0;
+      h2 = Math.imul(h2 ^ ((c + r) & 255), 2246822519) >>> 0;
+    }
+  }
+  return Promise.resolve('fallback$' + ('00000000' + h1.toString(16)).slice(-8) + ('00000000' + h2.toString(16)).slice(-8));
+}
+
+function timingSafeEqual(a, b){
+  if(typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  var d = 0;
+  for(var i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+/* ─────────── 렌더: 달력 ─────────── */
+function buildMonthGrid(month){
+  var firstDow = new Date(YEAR, month - 1, 1).getDay();
+  var daysInMonth = new Date(YEAR, month, 0).getDate();
+  var html = '', i, d;
+
+  for(i = 0; i < firstDow; i++) html += '<div class="cell empty" aria-hidden="true"></div>';
+
+  for(d = 1; d <= daysInMonth; d++){
+    var dateStr = YEAR + '-' + pad2(month) + '-' + pad2(d);
+    var dow = new Date(YEAR, month - 1, d).getDay();
+    var hol = HOLIDAYS[dateStr];
+    var ann = ANNIVS[dateStr];
+    var rec = state.records[dateStr];
+
+    var cls = ['cell', 'day'];
+    if(dow === 0) cls.push('sun');
+    if(dow === 6) cls.push('sat');
+    if(hol) cls.push('holiday');
+    if(hol && hol.type === 'substitute') cls.push('subst');
+    if(!hol && ann) cls.push('anniv');
+    if(hasContent(rec)) cls.push('has-record');
+    if(todayStr && dateStr === todayStr) cls.push('today');
+
+    var label = hol ? hol.short : (ann ? ann.short : '');
+    var mood = rec ? findMood(rec.mood) : null;
+    var dotColor = mood ? mood.color : '#c9a24b';
+    var aria = month + '월 ' + d + '일 ' + DOW_KO[dow] + '요일' + (hol ? ', ' + hol.name : (ann ? ', ' + ann.name : '')) + (hasContent(rec) ? ', 기록 있음' : '');
+
+    html += '<button type="button" class="' + cls.join(' ') + '" data-date="' + dateStr + '" aria-label="' + esc(aria) + '">'
+          + '<span class="dnum">' + d + '</span>'
+          + (label ? '<span class="hname">' + esc(label) + '</span>' : '')
+          + (hasContent(rec) ? '<span class="dot" style="background:' + dotColor + '"></span>' : '')
+          + '</button>';
+  }
+
+  var total = firstDow + daysInMonth;
+  var pad = (7 - (total % 7)) % 7;
+  for(i = 0; i < pad; i++) html += '<div class="cell empty" aria-hidden="true"></div>';
+  return html;
+}
+
+function renderMonthPills(){
+  var html = '';
+  for(var m = 1; m <= 12; m++){
+    html += '<button type="button" class="mpill' + (m === currentMonth ? ' active' : '') + '" data-month="' + m + '">' + m + '월</button>';
+  }
+  monthPills.innerHTML = html;
+  scrollActivePill();
+}
+
+function scrollActivePill(){
+  try{
+    var active = monthPills.querySelector('.mpill.active');
+    if(!active) return;
+    var left = active.offsetLeft - monthPills.clientWidth / 2 + active.clientWidth / 2;
+    monthPills.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  }catch(e){}
+}
+
+function renderHero(){
+  var meta = MONTHS[currentMonth - 1];
+  heroImg.src = meta.img;
+  heroImg.style.objectPosition = meta.pos || '50% 50%';
+  heroImg.alt = YEAR + '년 ' + currentMonth + '월, ' + meta.theme + '을 담은 따뜻한 태권도 일러스트';
+  heroMonth.textContent = currentMonth + '월';
+  virtueTitle.textContent = meta.virtue;
+  virtueQuote.textContent = meta.quote;
+
+  prevMonthBtn.disabled = (currentMonth === 1);
+  nextMonthBtn.disabled = (currentMonth === 12);
+
+  todayBtn.hidden = !todayStr;
+
+  // 이달의 공휴일 · 기념일 칩
+  var prefix = YEAR + '-' + pad2(currentMonth) + '-';
+  var chips = [];
+  Object.keys(HOLIDAYS).forEach(function(k){
+    if(k.indexOf(prefix) !== 0) return;
+    var h = HOLIDAYS[k];
+    chips.push({ day: parseInt(k.slice(8), 10), name: h.name, subst: h.type === 'substitute', anniv: false });
+  });
+  Object.keys(ANNIVS).forEach(function(k){
+    if(k.indexOf(prefix) !== 0) return;
+    var a = ANNIVS[k];
+    chips.push({ day: parseInt(k.slice(8), 10), name: a.name, subst: false, anniv: true });
+  });
+  chips.sort(function(a, b){ return a.day - b.day; });
+
+  var hasHolidayChip = chips.some(function(c){ return !c.anniv; });
+  if(!chips.length){
+    monthHolidays.innerHTML = '<span class="hchip quiet">이달에는 공휴일이 없어요</span>';
+  }else{
+    monthHolidays.innerHTML = (hasHolidayChip ? '' : '<span class="hchip quiet">공휴일 없음</span>')
+      + chips.map(function(c){
+          var cls = 'hchip' + (c.subst ? ' subst' : '') + (c.anniv ? ' quiet' : '');
+          return '<span class="' + cls + '">' + c.day + '일 ' + esc(c.name) + '</span>';
+        }).join('');
+  }
+}
+
+function renderGrid(){
+  calGrid.innerHTML = buildMonthGrid(currentMonth);
+}
+
+function renderRecords(){
+  var prefix = YEAR + '-' + pad2(currentMonth) + '-';
+  var dates = Object.keys(state.records).filter(function(d){
+    return d.indexOf(prefix) === 0 && hasContent(state.records[d]);
+  }).sort();
+
+  recordsCount.textContent = dates.length ? dates.length + '일 기록' : '';
+
+  if(!dates.length){
+    recordsList.innerHTML = '<div class="records-empty">아직 이 달의 기록이 없어요.<br>달력에서 날짜를 눌러 첫 기록을 남겨보세요. ✨</div>';
+    return;
+  }
+
+  recordsList.innerHTML = dates.map(function(d){
+    var r = state.records[d];
+    var day = parseInt(d.slice(8), 10);
+    var dow = parseDate(d).getDay();
+    var hol = HOLIDAYS[d];
+    var mood = findMood(r.mood);
+    var memo = (r.memo || '').replace(/\s+/g, ' ').trim();
+    var line = (r.line || '').replace(/\s+/g, ' ').trim();
+
+    return '<button type="button" class="rec-item" data-date="' + d + '">'
+      + '<span class="rec-date"><b>' + day + '</b><span>' + DOW_KO[dow] + (hol ? ' · ' + esc(hol.short) : '') + '</span></span>'
+      + '<span class="rec-body">'
+      + (mood ? '<span class="rec-mood" style="color:' + mood.color + '">' + mood.emoji + ' ' + esc(mood.label) + '</span>' : '')
+      + (memo ? '<span class="rec-memo">' + esc(memo) + '</span>' : '')
+      + (line ? '<span class="rec-line">' + esc(line) + '</span>' : '')
+      + '</span>'
+      + '<span class="rec-chev" aria-hidden="true">›</span>'
+      + '</button>';
+  }).join('');
+}
+
+function renderMonth(){
+  renderMonthPills();
+  renderHero();
+  renderGrid();
+  renderRecords();
+}
+
+function renderAll(){
+  renderMonth();
+  updateStatusUI();
+  refreshSettingsUI();
+}
+
+/* ─────────── 상단 저장 상태 ─────────── */
+function updateStatusUI(){
+  var connected = isTokenValid();
+  statusPill.classList.toggle('connected', connected);
+  statusPill.classList.toggle('syncing', !!syncing);
+  topDot.classList.toggle('on', connected);
+
+  var label = syncing ? '드라이브에 저장 중…' : (connected ? '내 구글 드라이브 연결됨' : '이 기기에만 저장 중');
+  var narrow = (window.innerWidth || 999) < 430;
+  statusText.textContent = narrow
+    ? (syncing ? '저장 중…' : (connected ? '드라이브 연결됨' : '기기에만 저장'))
+    : label;
+  statusPill.title = label + (state && state.lastSyncedAt ? ' · 마지막 드라이브 저장 ' + fmtDateTime(state.lastSyncedAt) : '');
+
+  lockBtn.hidden = !(state && state.settings.pinEnabled);
+  refreshDriveUI();
+}
+
+/* ─────────── 날짜별 기록 시트 ─────────── */
+function renderMoodChips(activeId){
+  var html = '';
+  for(var i = 0; i < MOODS.length; i++){
+    var m = MOODS[i];
+    html += '<button type="button" class="mchip' + (m.id === activeId ? ' active' : '') + '" data-mood="' + m.id + '" aria-pressed="' + (m.id === activeId ? 'true' : 'false') + '">'
+          + m.emoji + ' ' + esc(m.label) + '</button>';
+  }
+  moodChips.innerHTML = html;
+}
+
+function autoGrow(el){
+  el.style.height = 'auto';
+  el.style.height = Math.max(el.scrollHeight, 64) + 'px';
+}
+
+function openDay(dateStr){
+  if(!dateStr) return;
+  selectedDate = dateStr;
+  editDirty = false;
+
+  var d = parseDate(dateStr);
+  var m = d.getMonth() + 1, day = d.getDate();
+
+  dayTitle.textContent = YEAR + '년 ' + m + '월 ' + day + '일 ' + DOW_KO[d.getDay()] + '요일';
+
+  var hol = HOLIDAYS[dateStr];
+  var ann = ANNIVS[dateStr];
+  if(hol || ann){
+    dayHoliday.hidden = false;
+    dayHoliday.textContent = hol ? hol.name : ann.name;
+    dayHoliday.classList.toggle('anniv', !hol);
+  }else{
+    dayHoliday.hidden = true;
+  }
+
+  var rec = state.records[dateStr] || { memo: '', line: '', mood: '' };
+  memoInput.value = rec.memo || '';
+  lineInput.value = rec.line || '';
+  renderMoodChips(rec.mood || '');
+
+  savedHint.textContent = hasContent(rec) && rec.updatedAt ? ('기록됨 · ' + fmtDateTime(rec.updatedAt)) : '';
+  deleteBtn.style.visibility = hasContent(rec) ? 'visible' : 'hidden';
+
+  autoGrow(memoInput);
+  autoGrow(lineInput);
+
+  dayWrap.hidden = false;
+  document.body.classList.add('sheet-open');
+  requestAnimationFrame(function(){ dayWrap.classList.add('open'); });
+
+  if(window.matchMedia && window.matchMedia('(min-width: 760px)').matches){
+    setTimeout(function(){ try{ memoInput.focus({ preventScroll: true }); }catch(e){ memoInput.focus(); } }, 220);
+  }
+}
+
+function flushEdit(){
+  if(editSaveTimer){ clearTimeout(editSaveTimer); editSaveTimer = null; }
+  if(editDirty){
+    editDirty = false;
+    persist();
+    savedHint.textContent = '저장됨 ✓';
+  }
+}
+
+function closeDay(){
+  if(!selectedDate) return;
+  flushEdit();
+  var dateToFocus = selectedDate;
+  selectedDate = null;
+  dayWrap.classList.remove('open');
+  document.body.classList.remove('sheet-open');
+  setTimeout(function(){ if(!selectedDate) dayWrap.hidden = true; }, 260);
+  try{
+    var cell = calGrid.querySelector('[data-date="' + dateToFocus + '"]');
+    if(cell) cell.focus({ preventScroll: true });
+  }catch(e){}
+}
+
+function onDayInput(){
+  if(!selectedDate) return;
+  var dateStr = selectedDate;
+  var memo = memoInput.value;
+  var line = lineInput.value;
+  var prev = state.records[dateStr];
+  var mood = prev ? (prev.mood || '') : '';
+
+  autoGrow(memoInput);
+  autoGrow(lineInput);
+
+  if(!memo.trim() && !line.trim() && !mood){
+    if(prev) delete state.records[dateStr];
+    savedHint.textContent = '';
+    deleteBtn.style.visibility = 'hidden';
+    editDirty = false;
+    if(editSaveTimer){ clearTimeout(editSaveTimer); editSaveTimer = null; }
+    persist();
+    renderGrid();
+    renderRecords();
+    return;
+  }
+
+  state.records[dateStr] = { memo: memo, line: line, mood: mood, updatedAt: new Date().toISOString() };
+  editDirty = true;
+  deleteBtn.style.visibility = 'visible';
+  savedHint.textContent = '저장 중…';
+  renderGrid();
+  renderRecords();
+
+  if(editSaveTimer) clearTimeout(editSaveTimer);
+  editSaveTimer = setTimeout(function(){
+    editSaveTimer = null;
+    editDirty = false;
+    persist();
+    savedHint.textContent = '저장됨 ✓';
+  }, 450);
+}
+
+function setMood(moodId){
+  if(!selectedDate) return;
+  var dateStr = selectedDate;
+  var r = state.records[dateStr] || { memo: memoInput.value, line: lineInput.value, mood: '' };
+  var next = (r.mood === moodId) ? '' : moodId;
+  var memo = memoInput.value;
+  var line = lineInput.value;
+
+  if(!memo.trim() && !line.trim() && !next){
+    delete state.records[dateStr];
+    deleteBtn.style.visibility = 'hidden';
+  }else{
+    state.records[dateStr] = { memo: memo, line: line, mood: next, updatedAt: new Date().toISOString() };
+    deleteBtn.style.visibility = 'visible';
+  }
+  renderMoodChips(next);
+  persist();
+  savedHint.textContent = '저장됨 ✓';
+  renderGrid();
+  renderRecords();
+}
+
+function gcalUrl(dateStr, title, details){
+  var d1 = dateStr.replace(/-/g, '');
+  var nd = parseDate(dateStr);
+  nd.setDate(nd.getDate() + 1);
+  var d2 = fmtDate(nd).replace(/-/g, '');
+  var params = [
+    'action=TEMPLATE',
+    'text=' + encodeURIComponent(title),
+    'dates=' + d1 + '/' + d2,
+    'details=' + encodeURIComponent(details),
+    'ctz=' + encodeURIComponent('Asia/Seoul')
+  ];
+  return 'https://calendar.google.com/calendar/render?' + params.join('&');
+}
+
+function addToGoogleCalendar(){
+  if(!selectedDate) return;
+  flushEdit();
+  var dateStr = selectedDate;
+  var r = state.records[dateStr] || { memo: memoInput.value, line: lineInput.value };
+  var d = parseDate(dateStr);
+
+  var memo = (r.memo || '').trim();
+  var line = (r.line || '').trim();
+  var firstLine = '';
+  var lines = memo.split('\n');
+  for(var i = 0; i < lines.length; i++){
+    if(lines[i].trim()){ firstLine = lines[i].trim(); break; }
+  }
+  var title = (firstLine || ((d.getMonth() + 1) + '월 ' + d.getDate() + '일 가족 일정')).slice(0, 90);
+
+  var parts = [];
+  if(memo) parts.push(memo);
+  if(line) parts.push('우리 아이 · 가족 한 줄 기록: ' + line);
+  parts.push('— 더빛광교태권도장 2027 가족 달력');
+
+  var url = gcalUrl(dateStr, title, parts.join('\n\n'));
+  var w = window.open(url, '_blank', 'noopener');
+  if(!w){ window.location.href = url; }
+  toast('새 창에서 구글 캘린더가 열려요. 저장을 눌러 주세요.');
+}
+
+function deleteDayRecord(){
+  if(!selectedDate) return;
+  if(!state.records[selectedDate]) return;
+  if(!window.confirm('이 날의 기록을 지울까요?')) return;
+  delete state.records[selectedDate];
+  memoInput.value = '';
+  lineInput.value = '';
+  renderMoodChips('');
+  deleteBtn.style.visibility = 'hidden';
+  editDirty = false;
+  if(editSaveTimer){ clearTimeout(editSaveTimer); editSaveTimer = null; }
+  autoGrow(memoInput);
+  autoGrow(lineInput);
+  persist();
+  savedHint.textContent = '기록을 지웠어요';
+  renderGrid();
+  renderRecords();
+}
+
+/* ─────────── 설정 화면 ─────────── */
+function openSettings(){
+  refreshSettingsUI();
+  pinSetForm.hidden = true;
+  pinMsg1.textContent = ''; pinMsg2.textContent = ''; pinMsg3.textContent = '';
+  pinCur.value = ''; pinChgNew.value = ''; pinChgNew2.value = ''; pinDisCur.value = '';
+  pinNew.value = ''; pinNew2.value = '';
+  clientIdInput.value = state.settings.googleClientId || '';
+  settingsWrap.hidden = false;
+}
+
+function closeSettings(){
+  settingsWrap.hidden = true;
+}
+
+function refreshPinUI(){
+  var on = !!state.settings.pinEnabled;
+  pinStatus.textContent = on ? '개인 잠금이 켜져 있어요' : '개인 잠금이 꺼져 있어요';
+  pinStatus.classList.toggle('on', on);
+  pinOffBox.hidden = on;
+  pinOnBox.hidden = !on;
+}
+
+function refreshSettingsUI(){
+  refreshPinUI();
+  refreshDriveUI();
+}
+
+function setMsg(el, text, ok){
+  el.textContent = text || '';
+  el.classList.toggle('ok', !!ok);
+}
+
+function validateNewPin(p1, p2){
+  if(!/^\d{4,6}$/.test(p1)) return '비밀번호는 숫자 4~6자리로 정해 주세요.';
+  if(p1 !== p2) return '두 비밀번호가 서로 달라요. 다시 확인해 주세요.';
+  return '';
+}
+
+function enablePin(ev){
+  if(ev) ev.preventDefault();
+  var p1 = pinNew.value.trim(), p2 = pinNew2.value.trim();
+  var err = validateNewPin(p1, p2);
+  if(err){ setMsg(pinMsg1, err); return; }
+
+  var salt = randomSalt();
+  hashPin(p1, salt).then(function(hash){
+    state.settings.pinEnabled = true;
+    state.settings.pinSalt = salt;
+    state.settings.pinHash = hash;
+    state.settings.pinLength = p1.length;
+    state.settings.pinAlgo = hash.split('$')[0];
+    persist();
+    pinSetForm.hidden = true;
+    pinNew.value = ''; pinNew2.value = '';
+    setMsg(pinMsg1, '');
+    refreshPinUI();
+    toast('개인 잠금을 켰어요. 다음에 열 때 비밀번호를 물어볼게요.');
+  });
+}
+
+function changePin(ev){
+  if(ev) ev.preventDefault();
+  var cur = pinCur.value.trim(), p1 = pinChgNew.value.trim(), p2 = pinChgNew2.value.trim();
+  if(!/^\d{4,6}$/.test(cur)){ setMsg(pinMsg2, '현재 비밀번호를 입력해 주세요.'); return; }
+  var err = validateNewPin(p1, p2);
+  if(err){ setMsg(pinMsg2, err); return; }
+
+  hashPin(cur, state.settings.pinSalt).then(function(curHash){
+    if(!timingSafeEqual(curHash, state.settings.pinHash)){
+      setMsg(pinMsg2, '현재 비밀번호가 맞지 않아요.');
+      return;
+    }
+    var salt = randomSalt();
+    return hashPin(p1, salt).then(function(newHash){
+      state.settings.pinSalt = salt;
+      state.settings.pinHash = newHash;
+      state.settings.pinLength = p1.length;
+      state.settings.pinAlgo = newHash.split('$')[0];
+      persist();
+      pinCur.value = ''; pinChgNew.value = ''; pinChgNew2.value = '';
+      setMsg(pinMsg2, '비밀번호를 바꿨어요.', true);
+      toast('비밀번호를 바꿨어요.');
+      refreshPinUI();
+    });
+  });
+}
+
+function disablePin(ev){
+  if(ev) ev.preventDefault();
+  var cur = pinDisCur.value.trim();
+  if(!/^\d{4,6}$/.test(cur)){ setMsg(pinMsg3, '현재 비밀번호를 입력해 주세요.'); return; }
+
+  hashPin(cur, state.settings.pinSalt).then(function(curHash){
+    if(!timingSafeEqual(curHash, state.settings.pinHash)){
+      setMsg(pinMsg3, '현재 비밀번호가 맞지 않아요.');
+      return;
+    }
+    state.settings.pinEnabled = false;
+    state.settings.pinSalt = '';
+    state.settings.pinHash = '';
+    state.settings.pinAlgo = '';
+    persist();
+    pinDisCur.value = '';
+    setMsg(pinMsg3, '');
+    refreshPinUI();
+    toast('개인 잠금을 껐어요.');
+  });
+}
+
+/* ─────────── 구글 드라이브 (GIS 토큰 + Drive API v3 · drive.file) ─────────── */
+function effectiveClientId(){
+  var urlCid = '';
+  try{ urlCid = new URL(location.href).searchParams.get('client_id') || ''; }catch(e){}
+  var stored = (state && state.settings.googleClientId) ? state.settings.googleClientId : '';
+  return String(urlCid || stored || GOOGLE_CLIENT_ID || '').trim();
+}
+
+function isTokenValid(){
+  return !!(googleToken && driveConnected && Date.now() < googleTokenExp);
+}
+
+function refreshDriveUI(){
+  var connected = isTokenValid();
+  driveDot.classList.toggle('on', connected);
+  driveStatusText.textContent = syncing ? '드라이브에 저장 중…' : (connected ? '내 구글 드라이브 연결됨' : '이 기기에만 저장 중');
+
+  if(connected){
+    driveSubText.textContent = state.lastSyncedAt
+      ? ('마지막 드라이브 저장: ' + fmtDateTime(state.lastSyncedAt))
+      : '연결됐어요. 기록을 저장하면 드라이브에 자동으로 백업돼요.';
+  }else{
+    driveSubText.textContent = state.lastSyncedAt
+      ? ('마지막 드라이브 저장: ' + fmtDateTime(state.lastSyncedAt) + ' · 다시 연결하면 이어서 백업돼요.')
+      : '구글 드라이브에 연결하면 기기를 바꾸거나 브라우저를 정리해도 기록이 남아요.';
+  }
+
+  if(!connecting){
+    connectBtn.disabled = false;
+    connectBtn.textContent = connected ? '지금 백업' : '구글 드라이브 연결';
+  }
+  disconnectBtn.hidden = !connected;
+  autoSyncCheck.checked = (state.settings.autoSync !== false);
+
+  var hasDefault = !!(GOOGLE_CLIENT_ID && String(GOOGLE_CLIENT_ID).trim());
+  clientIdHint.textContent = hasDefault
+    ? '앱에 기본 클라이언트 ID가 설정되어 있어요. 보통은 그대로 쓰시면 돼요.'
+    : '아직 기본 클라이언트 ID가 비어 있어요. 배포할 때 index.html 위쪽 GOOGLE_CLIENT_ID에 넣거나, 여기·주소(?client_id=...)로 넣을 수 있어요.';
+}
+
+function loadGis(){
+  return new Promise(function(resolve, reject){
+    if(window.google && window.google.accounts && window.google.accounts.oauth2) return resolve();
+    var old = document.getElementById('gisScript');
+    if(old){
+      old.addEventListener('load', function(){ resolve(); });
+      old.addEventListener('error', function(){ reject(new Error('gis_load_failed')); });
+      return;
+    }
+    var s = document.createElement('script');
+    s.id = 'gisScript';
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.async = true;
+    s.defer = true;
+    s.onload = function(){ resolve(); };
+    s.onerror = function(){ reject(new Error('gis_load_failed')); };
+    document.head.appendChild(s);
+  });
+}
+
+function setBtnBusy(btn, busy, label){
+  btn.disabled = !!busy;
+  if(busy && label) btn.textContent = label;
+  if(!busy) refreshDriveUI();
+}
+
+function connectDrive(){
+  if(connecting) return Promise.resolve(false);
+  var cid = effectiveClientId();
+  if(!cid){
+    toast('구글 드라이브 연결 설정이 비어 있어요. 아래 고급 설정에서 클라이언트 ID를 넣어 주세요.');
+    if(clientDetails){ clientDetails.open = true; }
+    return Promise.resolve(false);
+  }
+
+  connecting = true;
+  setBtnBusy(connectBtn, true, '연결 중…');
+
+  return loadGis().then(function(){
+    return new Promise(function(resolve, reject){
+      try{
+        tokenClient = window.google.accounts.oauth2.initTokenClient({
+          client_id: cid,
+          scope: GOOGLE_SCOPE,
+          callback: function(resp){
+            if(resp && resp.access_token){
+              googleToken = resp.access_token;
+              googleTokenExp = Date.now() + Math.max(60, (resp.expires_in || 3600) - 120) * 1000;
+              driveConnected = true;
+              state.settings.everConnected = true;
+              try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+              resolve(true);
+            }else{
+              reject(new Error((resp && resp.error) || 'no_token'));
+            }
+          },
+          error_callback: function(err){
+            reject(new Error((err && (err.type || err.message)) || 'auth_error'));
+          }
+        });
+        tokenClient.requestAccessToken({ prompt: state.settings.everConnected ? '' : 'select_account' });
+      }catch(err){ reject(err); }
+    });
+  }).then(function(){
+    connecting = false;
+    setBtnBusy(connectBtn, false);
+    updateStatusUI();
+    refreshSettingsUI();
+    return true;
+  }).catch(function(err){
+    connecting = false;
+    setBtnBusy(connectBtn, false);
+    updateStatusUI();
+    var code = String((err && err.message) || err || '');
+    if(code.indexOf('popup_closed') >= 0 || code.indexOf('popup_failed') >= 0){
+      toast('구글 로그인 창이 닫혔어요. 다시 시도해 주세요.');
+    }else if(code.indexOf('access_denied') >= 0){
+      toast('구글 연결이 취소됐어요.');
+    }else if(code.indexOf('gis_load_failed') >= 0){
+      toast('구글 연결 모듈을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
+    }else{
+      toast('구글 연결에 실패했어요. 잠시 후 다시 시도해 주세요.');
+    }
+    return false;
+  });
+}
+
+function driveFetch(url, opts){
+  opts = opts || {};
+  opts.headers = Object.assign({}, opts.headers || {}, { Authorization: 'Bearer ' + googleToken });
+  return fetch(url, opts).then(function(res){
+    if(res.status === 401){
+      var e = new Error('unauthorized'); e.status = 401; throw e;
+    }
+    if(!res.ok){
+      var e2 = new Error('drive_http_' + res.status); e2.status = res.status; throw e2;
+    }
+    return res;
+  });
+}
+
+function findDriveFile(){
+  var q = "name = '" + DRIVE_FILE_NAME.replace(/'/g, "\\'") + "' and trashed = false";
+  var fields = 'files(id,name,modifiedTime,size)';
+  var url = 'https://www.googleapis.com/drive/v3/files?spaces=drive&pageSize=10&fields=' + encodeURIComponent(fields) + '&q=' + encodeURIComponent(q);
+  return driveFetch(url).then(function(res){ return res.json(); }).then(function(data){
+    return (data && data.files && data.files[0]) ? data.files[0] : null;
+  });
+}
+
+function pullDrive(){
+  return findDriveFile().then(function(f){
+    if(!f) return null;
+    var url = 'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(f.id) + '?alt=media';
+    return driveFetch(url).then(function(res){ return res.text(); }).then(function(text){
+      return { file: f, data: JSON.parse(text) };
+    });
+  });
+}
+
+function pushDriveFile(fileId, payload){
+  var bodyText = JSON.stringify(payload);
+  if(fileId){
+    var url = 'https://www.googleapis.com/upload/drive/v3/files/' + encodeURIComponent(fileId) + '?uploadType=media&fields=' + encodeURIComponent('id,name,modifiedTime');
+    return driveFetch(url, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+      body: bodyText
+    }).then(function(res){ return res.json(); });
+  }
+  var boundary = '-------thelight2027' + Date.now();
+  var metadata = { name: DRIVE_FILE_NAME, mimeType: 'application/json', appProperties: { appId: APP_ID, year: '2027' } };
+  var multipart = '--' + boundary + '\r\n'
+    + 'Content-Type: application/json; charset=UTF-8\r\n\r\n'
+    + JSON.stringify(metadata) + '\r\n'
+    + '--' + boundary + '\r\n'
+    + 'Content-Type: application/json; charset=UTF-8\r\n\r\n'
+    + bodyText + '\r\n'
+    + '--' + boundary + '--';
+  var createUrl = 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=' + encodeURIComponent('id,name,modifiedTime');
+  return driveFetch(createUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'multipart/related; boundary=' + boundary },
+    body: multipart
+  }).then(function(res){ return res.json(); });
+}
+
+function handleDriveError(err){
+  var status = err && err.status;
+  if(status === 401){
+    googleToken = null; googleTokenExp = 0; driveConnected = false;
+    updateStatusUI();
+    toast('구글 연결이 만료됐어요. 설정에서 다시 연결해 주세요.');
+  }else{
+    toast('구글 드라이브 저장에 실패했어요. 잠시 후 다시 시도해 주세요.');
+  }
+}
+
+function pushToDrive(opts){
+  opts = opts || {};
+  if(!isTokenValid()){
+    if(!opts.silent){
+      toast('구글 드라이브 연결이 만료됐어요. 다시 연결해 주세요.');
+      refreshSettingsUI();
+    }
+    return Promise.resolve(false);
+  }
+  syncing = true; updateStatusUI();
+  var fileId = opts.fileId || state.driveFileId || null;
+
+  var chain = fileId ? Promise.resolve(fileId) : findDriveFile().then(function(f){ return f ? f.id : null; });
+
+  return chain.then(function(id){
+    return pushDriveFile(id, backupPayload());
+  }).then(function(res){
+    if(res && res.id) state.driveFileId = res.id;
+    state.lastSyncedAt = new Date().toISOString();
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+    if(!opts.silent) toast('내 구글 드라이브에 저장했어요 ☁️');
+    return true;
+  }).catch(function(err){
+    handleDriveError(err);
+    return false;
+  }).then(function(ok){
+    syncing = false;
+    updateStatusUI();
+    refreshSettingsUI();
+    return ok;
+  });
+}
+
+function syncAfterConnect(){
+  syncing = true; updateStatusUI();
+  return pullDrive().then(function(remote){
+    if(remote && remote.data){
+      var before = JSON.stringify(state.records) + '|' + (state.settings.pinEnabled ? '1' : '0');
+      var merged = mergeStates(state, remote.data);
+      if(remote.file && remote.file.id){ merged.driveFileId = remote.file.id; }
+      var after = JSON.stringify(merged.records) + '|' + (merged.settings.pinEnabled ? '1' : '0');
+      state = merged;
+      persist({ touch: false, sync: false });
+      renderAll();
+      return pushToDrive({ silent: true, fileId: remote.file.id }).then(function(){
+        toast(before === after ? '드라이브와 동기화했어요 ☁️' : '드라이브의 기록을 불러와 합쳤어요 ☁️');
+      });
+    }
+    return pushToDrive({ silent: true }).then(function(ok){
+      if(ok) toast('내 구글 드라이브에 처음 저장했어요 ☁️');
+    });
+  }).catch(function(err){
+    handleDriveError(err);
+  }).then(function(){
+    syncing = false;
+    updateStatusUI();
+    refreshSettingsUI();
+  });
+}
+
+function restoreFromDrive(){
+  if(!isTokenValid()){
+    return connectDrive().then(function(ok){
+      if(!ok) return;
+      return pullAndMerge();
+    });
+  }
+  return pullAndMerge();
+}
+
+function pullAndMerge(){
+  syncing = true; updateStatusUI();
+  return pullDrive().then(function(remote){
+    if(!remote || !remote.data){
+      toast('드라이브에 아직 백업 파일이 없어요. 먼저 백업을 해 주세요.');
+      return;
+    }
+    state = mergeStates(state, remote.data);
+    if(remote.file && remote.file.id) state.driveFileId = remote.file.id;
+    persist({ touch: false, sync: false });
+    renderAll();
+    toast('드라이브에서 기록을 불러와 합쳤어요 ☁️');
+  }).catch(function(err){
+    handleDriveError(err);
+  }).then(function(){
+    syncing = false;
+    updateStatusUI();
+    refreshSettingsUI();
+  });
+}
+
+function disconnectDrive(){
+  if(!window.confirm('구글 드라이브 연결을 해제할까요?\n이 기기의 기록은 그대로 남아요.')) return;
+  var t = googleToken;
+  googleToken = null; googleTokenExp = 0; driveConnected = false;
+  try{
+    if(t && window.google && window.google.accounts && window.google.accounts.oauth2 && window.google.accounts.oauth2.revoke){
+      window.google.accounts.oauth2.revoke(t, function(){});
+    }
+  }catch(e){}
+  updateStatusUI();
+  refreshSettingsUI();
+  toast('구글 드라이브 연결을 해제했어요. 기록은 이 기기에 그대로 있어요.');
+}
+
+function scheduleAutoSync(){
+  if(!state || state.settings.autoSync === false) return;
+  if(!isTokenValid()) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(function(){
+    syncTimer = null;
+    if(isTokenValid()) pushToDrive({ silent: true });
+  }, 2500);
+}
+
+/* ─────────── 파일 내보내기 / 불러오기 ─────────── */
+function exportBackup(){
+  var payload = backupPayload();
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a');
+  var url = URL.createObjectURL(blob);
+  a.href = url;
+  a.download = '더빛광교태권도장_2027_가족달력_백업_' + fmtDate(new Date()) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  toast('백업 파일을 내려받았어요.');
+}
+
+function importBackupFile(file){
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var data = JSON.parse(String(reader.result));
+      if(!data || typeof data !== 'object' || !data.records) throw new Error('bad_format');
+      var willEnablePin = !!(data.pin && data.pin.enabled && data.pin.hash) || !!(data.settings && data.settings.pinEnabled);
+      var msg = '이 백업 파일의 기록을 이 기기에 합칠까요?\n날짜별로 더 최근에 수정된 기록이 남아요.';
+      if(willEnablePin && !state.settings.pinEnabled) msg += '\n\n백업에 들어 있는 개인 비밀번호 설정도 함께 불러와요.';
+      if(!window.confirm(msg)){ importFile.value = ''; return; }
+      state = mergeStates(state, data);
+      state.settings.welcomed = true;
+      persist();
+      renderAll();
+      toast('백업 파일에서 기록을 불러왔어요.');
+    }catch(e){
+      toast('백업 파일을 읽을 수 없어요. 이 달력에서 내려받은 JSON 파일인지 확인해 주세요.');
+    }finally{
+      importFile.value = '';
+    }
+  };
+  reader.onerror = function(){ importFile.value = ''; toast('파일을 읽지 못했어요.'); };
+  reader.readAsText(file);
+}
+
+/* ─────────── 잠금 화면 ─────────── */
+function needsLock(){
+  return !!(state && state.settings.pinEnabled && state.settings.pinHash && state.settings.pinSalt);
+}
+
+function renderLockDots(){
+  var n = state.settings.pinLength || 4;
+  var html = '';
+  for(var i = 0; i < n; i++) html += '<span' + (i < lockEntry.length ? ' class="on"' : '') + '></span>';
+  lockDots.innerHTML = html;
+}
+
+function showLock(){
+  if(!needsLock()) return;
+  unlocked = false;
+  lockEntry = '';
+  lockAttempts = 0;
+  lockMsg.textContent = '';
+  welcomeWrap.hidden = true;
+  dayWrap.hidden = true; dayWrap.classList.remove('open');
+  document.body.classList.remove('sheet-open');
+  settingsWrap.hidden = true;
+  lightboxWrap.hidden = true;
+  document.body.classList.add('locked');
+  lockScreen.hidden = false;
+  renderLockDots();
+  keypad.classList.toggle('disabled', Date.now() < lockoutUntil);
+  if(Date.now() < lockoutUntil) startLockoutTimer();
+}
+
+function hideLock(){
+  lockScreen.hidden = true;
+  document.body.classList.remove('locked');
+}
+
+function unlockApp(){
+  unlocked = true;
+  lockEntry = '';
+  lockAttempts = 0;
+  lockMsg.textContent = '';
+  forgotBox.hidden = true;
+  hideLock();
+  renderAll();
+  maybeShowWelcome();
+}
+
+function tryUnlock(){
+  if(Date.now() < lockoutUntil){
+    lockMsg.textContent = '잠시 후에 다시 입력해 주세요.';
+    return;
+  }
+  var need = state.settings.pinLength || 4;
+  if(lockEntry.length < need){
+    lockMsg.textContent = '비밀번호를 끝까지 입력해 주세요.';
+    return;
+  }
+  var entry = lockEntry;
+  hashPin(entry, state.settings.pinSalt).then(function(h){
+    if(timingSafeEqual(h, state.settings.pinHash)){
+      unlockApp();
+    }else{
+      lockAttempts++;
+      lockEntry = '';
+      renderLockDots();
+      lockMsg.textContent = '비밀번호가 맞지 않아요. 다시 입력해 주세요.';
+      lockCard.classList.remove('shake');
+      void lockCard.offsetWidth;
+      lockCard.classList.add('shake');
+      if(lockAttempts >= 5){
+        lockoutUntil = Date.now() + 30000;
+        startLockoutTimer();
+      }
+    }
+  });
+}
+
+function startLockoutTimer(){
+  clearInterval(lockoutTimer);
+  keypad.classList.add('disabled');
+  function tick(){
+    var left = Math.ceil((lockoutUntil - Date.now()) / 1000);
+    if(left <= 0){
+      clearInterval(lockoutTimer);
+      lockoutTimer = null;
+      lockAttempts = 0;
+      lockEntry = '';
+      renderLockDots();
+      lockMsg.textContent = '다시 입력해 주세요.';
+      keypad.classList.remove('disabled');
+      return;
+    }
+    lockMsg.textContent = '너무 여러 번 틀렸어요. ' + left + '초 뒤에 다시 시도해 주세요.';
+  }
+  tick();
+  lockoutTimer = setInterval(tick, 500);
+}
+
+function handleLockKey(key){
+  if(Date.now() < lockoutUntil) return;
+  var need = state.settings.pinLength || 4;
+  if(key === 'clear'){ lockEntry = ''; }
+  else if(key === 'back'){ lockEntry = lockEntry.slice(0, -1); }
+  else if(/^[0-9]$/.test(key)){
+    if(lockEntry.length < need) lockEntry += key;
+  }
+  lockMsg.textContent = '';
+  renderLockDots();
+  if(lockEntry.length === need){
+    setTimeout(tryUnlock, 130);
+  }
+}
+
+function resetEverything(){
+  if(!window.confirm('이 기기의 달력 기록을 모두 지우고 처음부터 다시 시작할까요?\n이 작업은 되돌릴 수 없어요.')) return;
+  if(!window.confirm('정말 지울까요? 구글 드라이브에 백업한 파일은 그대로 남아요.')) return;
+  try{
+    localStorage.removeItem(STORAGE_KEY);
+  }catch(e){}
+  location.reload();
+}
+
+/* ─────────── 첫 인사 · 그림 크게 보기 ─────────── */
+function maybeShowWelcome(){
+  if(!state.settings.welcomed && !document.body.classList.contains('locked')){
+    welcomeWrap.hidden = false;
+  }
+}
+
+function dismissWelcome(){
+  state.settings.welcomed = true;
+  persist({ touch: false, sync: false });
+  welcomeWrap.hidden = true;
+  toast('날짜를 눌러 첫 기록을 남겨보세요 ✨');
+}
+
+function openLightbox(){
+  var meta = MONTHS[currentMonth - 1];
+  lightboxImg.src = meta.img;
+  lightboxImg.alt = YEAR + '년 ' + currentMonth + '월 일러스트';
+  lightboxCap.textContent = YEAR + '년 ' + currentMonth + '월 · ' + meta.theme + ' — 이달의 빛나는 마음, ' + meta.virtue;
+  lightboxWrap.hidden = false;
+}
+
+function closeLightbox(){ lightboxWrap.hidden = true; }
+
+/* ─────────── 월 이동 ─────────── */
+function setMonth(m){
+  if(m < 1) m = 1;
+  if(m > 12) m = 12;
+  if(m === currentMonth) return;
+  currentMonth = m;
+  renderMonth();
+}
+
+/* ─────────── 이벤트 연결 ─────────── */
+function bindEvents(){
+  // 월 이동
+  monthPills.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.mpill') : null;
+    if(!b) return;
+    setMonth(parseInt(b.getAttribute('data-month'), 10));
+  });
+  prevMonthBtn.addEventListener('click', function(){ setMonth(currentMonth - 1); });
+  nextMonthBtn.addEventListener('click', function(){ setMonth(currentMonth + 1); });
+  todayBtn.addEventListener('click', function(){
+    if(!todayStr) return;
+    var d = parseDate(todayStr);
+    setMonth(d.getMonth() + 1);
+    openDay(todayStr);
+  });
+
+  // 그림 크게 보기
+  heroArtBtn.addEventListener('click', openLightbox);
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightboxWrap.addEventListener('click', function(ev){ if(ev.target === lightboxWrap) closeLightbox(); });
+
+  // 달력 날짜 클릭
+  calGrid.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.cell.day') : null;
+    if(!b) return;
+    openDay(b.getAttribute('data-date'));
+  });
+
+  // 이달의 기록 목록 클릭
+  recordsList.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.rec-item') : null;
+    if(!b) return;
+    openDay(b.getAttribute('data-date'));
+  });
+
+  // 날짜 시트
+  dayClose.addEventListener('click', closeDay);
+  dayBackdrop.addEventListener('click', closeDay);
+  memoInput.addEventListener('input', onDayInput);
+  lineInput.addEventListener('input', onDayInput);
+  moodChips.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.mchip') : null;
+    if(!b) return;
+    setMood(b.getAttribute('data-mood'));
+  });
+  gcalBtn.addEventListener('click', addToGoogleCalendar);
+  deleteBtn.addEventListener('click', deleteDayRecord);
+
+  // 설정
+  settingsBtn.addEventListener('click', openSettings);
+  statusPill.addEventListener('click', openSettings);
+  settingsClose.addEventListener('click', closeSettings);
+  settingsWrap.addEventListener('click', function(ev){ if(ev.target === settingsWrap) closeSettings(); });
+
+  // PIN
+  lockBtn.addEventListener('click', showLock);
+  pinEnableBtn.addEventListener('click', function(){
+    pinSetForm.hidden = false;
+    pinMsg1.textContent = '';
+    pinNew.value = ''; pinNew2.value = '';
+    try{ pinNew.focus(); }catch(e){}
+  });
+  pinSetCancel.addEventListener('click', function(){
+    pinSetForm.hidden = true;
+    pinNew.value = ''; pinNew2.value = '';
+    pinMsg1.textContent = '';
+  });
+  pinSetForm.addEventListener('submit', enablePin);
+  pinChangeForm.addEventListener('submit', changePin);
+  pinDisableForm.addEventListener('submit', disablePin);
+  pinNowLockBtn.addEventListener('click', function(){
+    closeSettings();
+    showLock();
+  });
+
+  // 구글 드라이브
+  connectBtn.addEventListener('click', function(){
+    if(isTokenValid()){
+      pushToDrive({});
+    }else{
+      connectDrive().then(function(ok){
+        if(ok) syncAfterConnect();
+      });
+    }
+  });
+  restoreBtn.addEventListener('click', function(){ restoreFromDrive(); });
+  disconnectBtn.addEventListener('click', disconnectDrive);
+  autoSyncCheck.addEventListener('change', function(){
+    state.settings.autoSync = !!autoSyncCheck.checked;
+    persist({ touch: false, sync: false });
+    toast(autoSyncCheck.checked ? '자동 백업을 켰어요.' : '자동 백업을 껐어요. 필요할 때 직접 백업할 수 있어요.');
+  });
+  clientIdSaveBtn.addEventListener('click', function(){
+    var v = clientIdInput.value.trim();
+    if(v && !/\.apps\.googleusercontent\.com$/.test(v)){
+      toast('클라이언트 ID는 보통 .apps.googleusercontent.com 으로 끝나요. 다시 확인해 주세요.');
+      return;
+    }
+    state.settings.googleClientId = v;
+    persist({ touch: false, sync: false });
+    refreshDriveUI();
+    toast(v ? '클라이언트 ID를 저장했어요.' : '저장된 클라이언트 ID를 지웠어요.');
+  });
+
+  // 파일 보관
+  exportBtn.addEventListener('click', exportBackup);
+  importBtn.addEventListener('click', function(){ importFile.click(); });
+  importFile.addEventListener('change', function(){
+    var f = importFile.files && importFile.files[0];
+    if(f) importBackupFile(f);
+  });
+
+  // 첫 인사
+  welcomeStart.addEventListener('click', dismissWelcome);
+
+  // 잠금 화면 키패드
+  keypad.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('button[data-key]') : null;
+    if(!b) return;
+    handleLockKey(b.getAttribute('data-key'));
+  });
+  forgotBtn.addEventListener('click', function(){ forgotBox.hidden = !forgotBox.hidden; });
+  resetAllBtn.addEventListener('click', resetEverything);
+
+  // 키보드
+  document.addEventListener('keydown', function(ev){
+    if(document.body.classList.contains('locked')){
+      if(/^[0-9]$/.test(ev.key)) handleLockKey(ev.key);
+      else if(ev.key === 'Backspace'){ ev.preventDefault(); handleLockKey('back'); }
+      else if(ev.key === 'Escape') handleLockKey('clear');
+      else if(ev.key === 'Enter') tryUnlock();
+      return;
+    }
+    if(ev.key === 'Escape'){
+      if(!lightboxWrap.hidden){ closeLightbox(); return; }
+      if(!welcomeWrap.hidden){ return; }
+      if(!settingsWrap.hidden){ closeSettings(); return; }
+      if(!dayWrap.hidden){ closeDay(); return; }
+    }
+  });
+
+  // 3분 이상 앱을 벗어났다가 돌아오면 자동 잠금
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){
+      hiddenAt = Date.now();
+      if(selectedDate) flushEdit();
+    }else if(hiddenAt){
+      var away = Date.now() - hiddenAt;
+      hiddenAt = 0;
+      if(needsLock() && unlocked && away > 3 * 60 * 1000){
+        showLock();
+      }
+    }
+  });
+
+  window.addEventListener('beforeunload', function(){
+    if(editDirty){
+      try{ state.updatedAt = new Date().toISOString(); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+    }
+  });
+}
+
+/* ─────────── 시작 ─────────── */
+function init(){
+  state = loadState();
+
+  var realToday = new Date();
+  todayStr = (realToday.getFullYear() === YEAR) ? fmtDate(realToday) : null;
+  currentMonth = todayStr ? (realToday.getMonth() + 1) : 1;
+
+  bindEvents();
+  renderAll();
+
+  if(needsLock()){
+    showLock();
+  }else{
+    unlocked = true;
+    maybeShowWelcome();
+  }
+
+  // 주소에 ?client_id=... 가 있으면 그 값을 우선 사용함 (effectiveClientId)
+  try{
+    var urlCid = new URL(location.href).searchParams.get('client_id');
+    if(urlCid){ refreshDriveUI(); }
+  }catch(e){}
+}
+
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', init);
+}else{
+  init();
+}
+
+})();
+</script>
+</body>
+</html>
