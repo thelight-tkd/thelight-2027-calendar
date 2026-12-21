@@ -411,7 +411,7 @@ textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(1
 .about b{color:var(--ink-2)}
 
 /* ── Welcome ── */
-.welcome-card{max-width:440px;text-align:center;padding:28px 24px 26px}
+.welcome-card{max-width:440px;text-align:center;padding:28px 24px 26px;max-height:90vh;max-height:90dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .welcome-logo{height:62px;width:auto;display:block;margin:0 auto 10px}
 .welcome-kicker{font-size:11.5px;letter-spacing:.24em;color:var(--gold);font-weight:700}
 .welcome-card h2{margin:6px 0 10px;font-family:'Gowun Batang',serif;font-size:24px;line-height:1.42;color:var(--navy)}
@@ -420,6 +420,15 @@ textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(1
 .welcome-list li{padding-left:16px;position:relative}
 .welcome-list li::before{content:'✦';position:absolute;left:0;top:0;color:var(--gold);font-size:10px}
 .welcome-list b{color:var(--ink)}
+.welcome-install{margin:0 0 18px;padding:11px 13px 12px;text-align:left;background:#fffdf8;border:1px solid var(--line-soft);border-radius:16px}
+.welcome-install-title{font-size:12.5px;font-weight:700;color:var(--navy);margin:0 0 7px}
+.welcome-install-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.welcome-install-list li{display:grid;grid-template-columns:max-content 1fr;gap:8px;align-items:start;font-size:12px;line-height:1.65;color:var(--ink-2)}
+.welcome-install-list .wi-dev{color:var(--navy);font-weight:700;white-space:nowrap}
+.welcome-install-list .wi-how b{color:var(--ink);font-weight:700}
+.welcome-install-list .wi-key{display:inline-block;padding:0 5px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:11px;line-height:1.55;font-weight:700;vertical-align:1px}
+.welcome-install-list .wi-kakao{padding-top:7px;border-top:1px dashed var(--line-soft)}
+@media (max-width:360px){.welcome-install-list li{grid-template-columns:1fr;gap:1px}}
 .welcome-reopen{margin-top:12px;min-height:38px;padding:7px 14px;font-size:12.5px}
 
 /* ── Lightbox ── */
@@ -742,6 +751,14 @@ textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(1
       <li>모든 기록은 <b>이 기기와 부모님 구글 드라이브</b>에만 저장돼요</li>
       <li>도장과 관장님은 기록을 <b>볼 수 없어요</b> · 설정에서 <b>개인 비밀번호(PIN)</b>로 잠글 수 있어요</li>
     </ul>
+    <div class="welcome-install" aria-label="휴대폰 바탕화면에 앱으로 설치하기">
+      <div class="welcome-install-title">📱 휴대폰 바탕화면에 앱으로 설치하기</div>
+      <ul class="welcome-install-list">
+        <li><span class="wi-dev">안드로이드(갤럭시)</span><span class="wi-how">크롬 오른쪽 위 <span class="wi-key">⋮</span> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)</span></li>
+        <li><span class="wi-dev">아이폰</span><span class="wi-how">사파리 아래 공유 <span class="wi-key">□↑</span> → <b>홈 화면에 추가</b></span></li>
+        <li class="wi-kakao"><span class="wi-dev">카톡에서 여셨다면</span><span class="wi-how">아래 <span class="wi-key">⋮</span> → <b>다른 브라우저로 열기</b>를 먼저 눌러 주세요</span></li>
+      </ul>
+    </div>
     <button type="button" class="btn primary wide" id="welcomeStart">2027 달력 열어보기</button>
   </div>
 </div>
@@ -808,7 +825,7 @@ var DRIVE_FILE_NAME = '더빛광교태권도장_2027_가족달력.json';
 var STORAGE_KEY = 'thelight-2027-calendar-v1';
 var APP_ID = 'thelight-2027-calendar';
 var YEAR = 2027;
-var WELCOME_KEY = 'thelight_2027_welcome_v2'; /* 2027 새해 인사 1회 표시 플래그 */
+var WELCOME_KEY = 'thelight_2027_welcome_v3'; /* 2027 새해 인사 1회 표시 플래그 (v3: 앱 설치 안내 추가) */
 
 /* ─────────── 2027년 달마다의 빛나는 마음 ─────────── */
 var MONTHS = [

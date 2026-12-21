@@ -31,8 +31,9 @@ thelight-2027-calendar/
 **https://thelight-tkd.github.io/thelight-2027-calendar/**
 
 ### 휴대폰 홈 화면에 추가 (앱처럼 설치)
-- **Android(Chrome)**: 주소를 연 뒤 메뉴 ⋮ → **앱 설치** 또는 **홈 화면에 추가**.
-- **iPhone(Safari)**: 공유 버튼 → **홈 화면에 추가**.
+- **Android(Chrome)**: 주소를 연 뒤 크롬 오른쪽 위 ⋮ → **홈 화면에 추가**(또는 **앱 설치**).
+- **iPhone(Safari)**: 사파리 아래 공유(□↑) → **홈 화면에 추가**.
+- **카카오톡에서 열었을 때**: 아래 ⋮ → **다른 브라우저로 열기**를 먼저 누른 뒤 위 방법대로 설치.
 - 매니페스트(`display: standalone`, 아이콘 192/512)가 있어 브라우저 주소창 없이 앱처럼 열립니다. 서비스 워커는 넣지 않아 인터넷이 되는 곳에서 항상 최신 버전을 바로 불러옵니다.
 
 원본 고화질 PNG(864~1344px)는 `work/thelight-2027-calendar-src/` 에 보관되어 있습니다.
@@ -179,7 +180,7 @@ var GOOGLE_CLIENT_ID = '123456789012-xxxxxxxxxxxxxxxx.apps.googleusercontent.com
 ## 7. 데이터·개인정보 구조
 
 - **서버 없음**: 정적 HTML 파일뿐이며, 어떤 기록도 도장이나 제3자에게 전송되지 않습니다.
-- **기기 저장**: `localStorage` 키 `thelight-2027-calendar-v1` 에 JSON으로 저장. 첫 인사 표시 여부는 `thelight_2027_welcome_v2` 키에 따로 저장.
+- **기기 저장**: `localStorage` 키 `thelight-2027-calendar-v1` 에 JSON으로 저장. 첫 인사 표시 여부는 `thelight_2027_welcome_v3` 키에 따로 저장.
 - **드라이브 저장**: 부모님 본인이 연결할 때만 `https://www.googleapis.com/auth/drive.file` 권한으로
   `더빛광교태권도장_2027_가족달력.json` 파일을 만들고 갱신합니다. 앱은 자기가 만든 이 파일만 열 수 있습니다.
 - **비밀번호**: `Salt(16바이트) + SHA-256(기기 Web Crypto)` 해시만 저장. 백업 파일에도 해시만 들어갑니다.
