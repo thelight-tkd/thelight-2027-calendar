@@ -129,7 +129,7 @@ var GOOGLE_CLIENT_ID = '123456789012-xxxxxxxxxxxxxxxx.apps.googleusercontent.com
 | 개인 잠금 (PIN) | 설정에서 4~6자리 숫자 설정·변경·해제. 다음에 열 때 잠금 화면, 3분 이상 앱을 벗어나면 자동 잠금, 5회 틀리면 30초 대기. 앱 상단 🔒 버튼으로 바로 잠그기 |
 | 구글 드라이브 백업 | 부모님 본인 드라이브에 JSON 1개 파일. 자동/수동 백업, 드라이브에서 불러오기, 연결 해제 |
 | 파일 보관 | 구글 연결 없이도 JSON 내보내기/불러오기 가능 |
-| 첫 인사 | 처음 열 때 개인정보 안내 카드 1회 표시 |
+| 첫 인사 | 처음 열 때 2027 정미년 새해 인사 카드 1회 표시(설정 맨 아래 「새해 인사 다시 보기」로 다시 볼 수 있음) |
 
 ### 부모님께 보낼 때 참고 문구
 
@@ -179,7 +179,7 @@ var GOOGLE_CLIENT_ID = '123456789012-xxxxxxxxxxxxxxxx.apps.googleusercontent.com
 ## 7. 데이터·개인정보 구조
 
 - **서버 없음**: 정적 HTML 파일뿐이며, 어떤 기록도 도장이나 제3자에게 전송되지 않습니다.
-- **기기 저장**: `localStorage` 키 `thelight-2027-calendar-v1` 에 JSON으로 저장.
+- **기기 저장**: `localStorage` 키 `thelight-2027-calendar-v1` 에 JSON으로 저장. 첫 인사 표시 여부는 `thelight_2027_welcome_v2` 키에 따로 저장.
 - **드라이브 저장**: 부모님 본인이 연결할 때만 `https://www.googleapis.com/auth/drive.file` 권한으로
   `더빛광교태권도장_2027_가족달력.json` 파일을 만들고 갱신합니다. 앱은 자기가 만든 이 파일만 열 수 있습니다.
 - **비밀번호**: `Salt(16바이트) + SHA-256(기기 Web Crypto)` 해시만 저장. 백업 파일에도 해시만 들어갑니다.

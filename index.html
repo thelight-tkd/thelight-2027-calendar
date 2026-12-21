@@ -420,6 +420,7 @@ textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(1
 .welcome-list li{padding-left:16px;position:relative}
 .welcome-list li::before{content:'✦';position:absolute;left:0;top:0;color:var(--gold);font-size:10px}
 .welcome-list b{color:var(--ink)}
+.welcome-reopen{margin-top:12px;min-height:38px;padding:7px 14px;font-size:12.5px}
 
 /* ── Lightbox ── */
 .lightbox .modal-card{max-width:640px;padding:10px;background:#fffdf8}
@@ -724,23 +725,24 @@ textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(1
     <section class="set-section about">
       <img src="assets/logo_gold.webp" alt="더빛광교태권도장 TLG">
       <p><b>2027 더빛광교태권도장 가족 달력</b><br>부모님께 드리는 새해 선물입니다. 모든 기록은 이 브라우저와 부모님의 구글 드라이브에만 저장되며, 어떤 서버로도 전송되지 않아요.</p>
+      <button type="button" class="btn ghost welcome-reopen" id="welcomeReopenBtn">새해 인사 다시 보기</button>
     </section>
   </div>
 </div>
 
-<!-- ── 첫 인사 ── -->
+<!-- ── 첫 인사 (2027 새해 인사) ── -->
 <div class="modal-wrap" id="welcomeWrap" hidden>
   <div class="modal-card welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
     <img src="assets/logo_shield.webp" alt="더빛광교태권도장" class="welcome-logo">
-    <div class="welcome-kicker">2027 · 정미년</div>
-    <h2 id="welcomeTitle">부모님께 드리는<br>새해 선물</h2>
-    <p>더빛광교태권도장이 정성껏 그린 그림과 함께 2027년을 채워 드려요. 날짜를 누르면 그날의 일정과 우리 가족의 한 줄 기록을 남길 수 있어요.</p>
+    <div class="welcome-kicker">2027 · 정미년 새해 인사</div>
+    <h2 id="welcomeTitle">2027년 정미년<br>새해 복 많이 받으세요</h2>
+    <p>더빛광교태권도장이 부모님과 우리 아이의 2027년을 정성껏 빌어 드려요. 온 가족 모두 건강하고 기쁜 일이 가득하길, 아이가 자기만의 빛으로 씩씩하게 자라길 바랍니다.</p>
     <ul class="welcome-list">
+      <li><b>날짜를 누르면</b> 그날의 일정과 가족 메모, <b>오늘의 감사 세 가지</b>를 남길 수 있어요</li>
       <li>모든 기록은 <b>이 기기와 부모님 구글 드라이브</b>에만 저장돼요</li>
-      <li>도장과 관장님은 기록을 <b>볼 수 없어요</b></li>
-      <li>설정에서 <b>개인 비밀번호(PIN)</b>로 잠글 수 있어요</li>
+      <li>도장과 관장님은 기록을 <b>볼 수 없어요</b> · 설정에서 <b>개인 비밀번호(PIN)</b>로 잠글 수 있어요</li>
     </ul>
-    <button type="button" class="btn primary wide" id="welcomeStart">달력 열어보기</button>
+    <button type="button" class="btn primary wide" id="welcomeStart">2027 달력 열어보기</button>
   </div>
 </div>
 
@@ -806,6 +808,7 @@ var DRIVE_FILE_NAME = '더빛광교태권도장_2027_가족달력.json';
 var STORAGE_KEY = 'thelight-2027-calendar-v1';
 var APP_ID = 'thelight-2027-calendar';
 var YEAR = 2027;
+var WELCOME_KEY = 'thelight_2027_welcome_v2'; /* 2027 새해 인사 1회 표시 플래그 */
 
 /* ─────────── 2027년 달마다의 빛나는 마음 ─────────── */
 var MONTHS = [
@@ -907,7 +910,7 @@ var clientIdInput = $('clientIdInput'), clientIdSaveBtn = $('clientIdSaveBtn'), 
 
 var exportBtn = $('exportBtn'), importBtn = $('importBtn'), importFile = $('importFile');
 
-var welcomeWrap = $('welcomeWrap'), welcomeStart = $('welcomeStart');
+var welcomeWrap = $('welcomeWrap'), welcomeStart = $('welcomeStart'), welcomeReopenBtn = $('welcomeReopenBtn');
 var lightboxWrap = $('lightboxWrap'), lightboxImg = $('lightboxImg'), lightboxCap = $('lightboxCap'), lightboxClose = $('lightboxClose');
 
 var lockScreen = $('lockScreen'), lockCard = $('lockCard'), lockDots = $('lockDots'), lockMsg = $('lockMsg');
@@ -2108,18 +2111,30 @@ function resetEverything(){
   location.reload();
 }
 
-/* ─────────── 첫 인사 · 그림 크게 보기 ─────────── */
+/* ─────────── 첫 인사(2027 새해 인사) · 그림 크게 보기 ─────────── */
+function hasSeenWelcome(){
+  try{ return localStorage.getItem(WELCOME_KEY) === '1'; }catch(e){ return false; }
+}
+
 function maybeShowWelcome(){
-  if(!state.settings.welcomed && !document.body.classList.contains('locked')){
+  if(!hasSeenWelcome() && !document.body.classList.contains('locked')){
     welcomeWrap.hidden = false;
   }
 }
 
 function dismissWelcome(){
+  var first = !hasSeenWelcome();
+  try{ localStorage.setItem(WELCOME_KEY, '1'); }catch(e){}
   state.settings.welcomed = true;
   persist({ touch: false, sync: false });
   welcomeWrap.hidden = true;
-  toast('날짜를 눌러 첫 기록을 남겨보세요 ✨');
+  if(first) toast('날짜를 눌러 첫 기록을 남겨보세요 ✨');
+}
+
+function reopenWelcome(){
+  closeSettings();
+  welcomeWrap.hidden = false;
+  try{ welcomeStart.focus(); }catch(e){}
 }
 
 function openLightbox(){
@@ -2266,6 +2281,7 @@ function bindEvents(){
 
   // 첫 인사
   welcomeStart.addEventListener('click', dismissWelcome);
+  welcomeReopenBtn.addEventListener('click', reopenWelcome);
 
   // 잠금 화면 키패드
   keypad.addEventListener('click', function(ev){
