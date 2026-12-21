@@ -14,12 +14,26 @@
 ```
 thelight-2027-calendar/
 ├── index.html                 ← 앱 전체 (HTML + CSS + JS 한 파일)
+├── manifest.webmanifest       ← PWA 매니페스트 (홈 화면에 추가 / 앱 설치용)
+├── privacy.html               ← 개인정보처리방침 페이지
 ├── assets/
 │   ├── month-01.webp … month-12.webp   ← 1~12월 태권도 감성 일러스트 (720px WebP)
 │   ├── logo_shield.webp       ← 도장 방패 로고 (헤더·잠금 화면)
-│   └── logo_gold.webp         ← 금빛 별 TLG 로고 (푸터·설정)
+│   ├── logo_gold.webp         ← 금빛 별 TLG 로고 (푸터·설정)
+│   ├── icon-192.png / icon-512.png     ← PWA 앱 아이콘 (any maskable)
+│   ├── apple-touch-icon.png   ← iOS 홈 화면 아이콘 (180×180)
+│   └── favicon-64.png         ← 파비콘
+├── screenshots/               ← 라이브 화면 캡처 (배포용 아님)
 └── README.md
 ```
+
+### 공개 주소 (배포 완료)
+**https://tkdcho79-maker.github.io/thelight-2027-calendar/**
+
+### 휴대폰 홈 화면에 추가 (앱처럼 설치)
+- **Android(Chrome)**: 주소를 연 뒤 메뉴 ⋮ → **앱 설치** 또는 **홈 화면에 추가**.
+- **iPhone(Safari)**: 공유 버튼 → **홈 화면에 추가**.
+- 매니페스트(`display: standalone`, 아이콘 192/512)가 있어 브라우저 주소창 없이 앱처럼 열립니다. 서비스 워커는 넣지 않아 인터넷이 되는 곳에서 항상 최신 버전을 바로 불러옵니다.
 
 원본 고화질 PNG(864~1344px)는 `work/thelight-2027-calendar-src/` 에 보관되어 있습니다.
 
@@ -174,12 +188,13 @@ var GOOGLE_CLIENT_ID = '123456789012-xxxxxxxxxxxxxxxx.apps.googleusercontent.com
 
 ---
 
-## 8. 배포 후 남은 일 체크리스트
+## 8. 배포 체크리스트 (완료)
 
-- [ ] GitHub Pages(또는 정적 호스팅)에 `thelight-2027-calendar` 올리기 → 공개 주소 확인
-- [ ] Google Cloud 프로젝트 생성 → Google Drive API 사용 설정
-- [ ] OAuth 동의 화면(External, `drive.file`, 게시 상태 → 프로덕션)
-- [ ] OAuth 클라이언트 ID(웹) 생성 · 승인된 JavaScript 출처에 배포 도메인 등록
-- [ ] 클라이언트 ID를 `index.html` 의 `GOOGLE_CLIENT_ID` 에 입력 후 다시 배포
-- [ ] 실제 배포 주소에서 연결 → 기록 → 새로고침 유지 → 드라이브 파일 생성 확인
+- [x] GitHub Pages에 `thelight-2027-calendar` 올리기 → https://tkdcho79-maker.github.io/thelight-2027-calendar/
+- [x] Google Cloud 프로젝트(`TheLight-2027-Calendar`) 생성 → Google Drive API 사용 설정
+- [x] OAuth 동의 화면(External, `drive.file`, 게시 상태 → 프로덕션)
+- [x] OAuth 클라이언트 ID(웹, 이름 `2027 가족 달력 웹`) 생성 · 승인된 JavaScript 출처 `https://tkdcho79-maker.github.io` 등록
+- [x] 클라이언트 ID를 `index.html` 의 `GOOGLE_CLIENT_ID` 에 입력 후 다시 배포 (2026-12-21)
+- [x] PWA 매니페스트·아이콘 추가 (Android Chrome / iOS Safari 홈 화면에 추가 지원)
+- [x] 실제 배포 주소에서 연결 → 기록 → 새로고침 유지 → 드라이브 파일 생성 확인 (2026-12-21 테스트 완료)
 - [ ] 부모님께 링크 전달 (카카오톡)
