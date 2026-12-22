@@ -22,7 +22,8 @@ thelight-2027-calendar/
 │   ├── logo_gold.webp         ← 금빛 별 TLG 로고 (푸터·설정)
 │   ├── icon-192.png / icon-512.png     ← PWA 앱 아이콘 (any maskable)
 │   ├── apple-touch-icon.png   ← iOS 홈 화면 아이콘 (180×180)
-│   └── favicon-64.png         ← 파비콘
+│   ├── favicon-64.png         ← 파비콘
+│   └── bgm-classic.mp3        ← 배경음악 (잔잔한 클래식 피아노·현악 4중주, 약 2분, 128kbps)
 ├── screenshots/               ← 라이브 화면 캡처 (배포용 아님)
 └── README.md
 ```
@@ -131,6 +132,7 @@ var GOOGLE_CLIENT_ID = '123456789012-xxxxxxxxxxxxxxxx.apps.googleusercontent.com
 | 구글 드라이브 백업 | 부모님 본인 드라이브에 JSON 1개 파일. 자동/수동 백업, 드라이브에서 불러오기, 연결 해제 |
 | 파일 보관 | 구글 연결 없이도 JSON 내보내기/불러오기 가능 |
 | 첫 인사 | 처음 열 때 2027 정미년 새해 인사 카드 1회 표시(설정 맨 아래 「새해 인사 다시 보기」로 다시 볼 수 있음) |
+| 배경음악 | 상단 헤더의 「🎵 음악 / ⏸ 멈춤」 버튼으로 잔잔한 클래식 연주곡을 켜고 끌 수 있음(은은한 볼륨 0.4, 반복 재생). 꺼 두면 다음에 열 때도 꺼진 상태 유지(`thelight_2027_bgm_muted`) |
 
 ### 부모님께 보낼 때 참고 문구
 

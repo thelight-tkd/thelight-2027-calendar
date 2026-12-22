@@ -74,14 +74,25 @@ img{max-width:100%}
 .brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
 .brand-text strong{font-family:'Gowun Batang',serif;font-size:16px;font-weight:700;letter-spacing:.01em;color:var(--navy);white-space:nowrap}
 .brand-text span{font-size:11.5px;color:var(--ink-3);letter-spacing:.08em;white-space:nowrap}
-.top-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.top-actions{display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0}
 .status-pill{
   display:inline-flex;align-items:center;gap:6px;
   border:1px solid var(--line);background:var(--card);color:var(--ink-2);
   border-radius:999px;padding:6px 11px;font-size:11.5px;line-height:1.2;
-  cursor:pointer;max-width:150px;white-space:nowrap;
+  cursor:pointer;max-width:150px;white-space:nowrap;min-width:0;flex:0 1 auto;overflow:hidden;
 }
-.status-pill #statusText{overflow:hidden;text-overflow:ellipsis}
+.status-pill #statusText{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bgm-btn{
+  display:inline-flex;align-items:center;gap:4px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  border-radius:999px;padding:6px 11px;font-size:11.5px;line-height:1.2;
+  cursor:pointer;white-space:nowrap;flex:0 0 auto;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.bgm-btn:hover{background:#faf5ea;color:var(--ink)}
+.bgm-btn.playing{color:var(--navy);border-color:#cfd8ec;background:#f3f6fb}
+.bgm-btn .bgm-icon{display:inline-block;width:11px;text-align:center;font-size:10.5px;line-height:1.2}
+.bgm-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .status-pill.connected{color:var(--navy);border-color:#cfd8ec;background:#f3f6fb}
 .status-pill.syncing{color:var(--gold)}
 .status-dot{width:8px;height:8px;border-radius:50%;background:#c7bcab;flex:0 0 auto;display:inline-block}
@@ -522,6 +533,8 @@ textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(1
   .brand-text strong{font-size:14px}
   .brand-logo{height:30px}
   .status-pill{max-width:118px;font-size:10.5px;padding:5px 9px}
+  .bgm-btn{padding:5px 9px;font-size:10.5px;gap:3px}
+  .bgm-btn .bgm-icon{width:10px;font-size:10px}
   .icon-btn{width:35px;height:35px}
   .topbar{gap:6px}
   .hero{border-radius:22px}
@@ -555,6 +568,8 @@ textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(1
   .brand-text span{display:none}
   .brand-text strong{font-size:13.5px}
   .status-pill{max-width:112px;font-size:10px;padding:5px 8px}
+  .bgm-btn{padding:5px 8px;font-size:10px;gap:2px}
+  .bgm-btn .bgm-icon{width:9px;font-size:9px}
   .cell{min-height:56px}
   .hname{font-size:8px}
   .dojang-tag{font-size:7px;padding:0 3px;letter-spacing:-.07em}
@@ -578,6 +593,9 @@ textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(1
     <div class="top-actions">
       <button type="button" class="status-pill" id="statusPill" title="저장 상태">
         <span class="status-dot" id="topDot"></span><span id="statusText">이 기기에만 저장 중</span>
+      </button>
+      <button type="button" class="bgm-btn" id="bgmBtn" aria-pressed="false" aria-label="배경음악 재생하기" title="배경음악 재생하기">
+        <span class="bgm-icon" id="bgmIcon" aria-hidden="true">🎵</span><span id="bgmLabel">음악</span>
       </button>
       <button type="button" class="icon-btn" id="lockBtn" aria-label="달력 잠그기" title="잠그기" hidden>
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -851,6 +869,7 @@ textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(1
   </div>
 </div>
 
+<audio id="bgmAudio" src="assets/bgm-classic.mp3" loop preload="metadata"></audio>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
 
@@ -875,6 +894,8 @@ var STORAGE_KEY = 'thelight-2027-calendar-v1';
 var APP_ID = 'thelight-2027-calendar';
 var YEAR = 2027;
 var WELCOME_KEY = 'thelight_2027_welcome_v3'; /* 2027 새해 인사 1회 표시 플래그 (v3: 앱 설치 안내 추가) */
+var BGM_MUTED_KEY = 'thelight_2027_bgm_muted'; /* 배경음악 직접 끔 플래그 ('1'이면 자동재생 안 함) */
+var BGM_VOLUME = 0.4;
 
 /* ─────────── 2027 인성교육 1년차 · 극기(克己) — 달마다의 가치와 생활 실천 ─────────── */
 var MONTHS = [
@@ -987,6 +1008,7 @@ var clientIdInput = $('clientIdInput'), clientIdSaveBtn = $('clientIdSaveBtn'), 
 var exportBtn = $('exportBtn'), importBtn = $('importBtn'), importFile = $('importFile');
 
 var welcomeWrap = $('welcomeWrap'), welcomeStart = $('welcomeStart'), welcomeReopenBtn = $('welcomeReopenBtn');
+var bgmAudio = $('bgmAudio'), bgmBtn = $('bgmBtn'), bgmIcon = $('bgmIcon'), bgmLabel = $('bgmLabel');
 var lightboxWrap = $('lightboxWrap'), lightboxImg = $('lightboxImg'), lightboxCap = $('lightboxCap'), lightboxClose = $('lightboxClose');
 
 var lockScreen = $('lockScreen'), lockCard = $('lockCard'), lockDots = $('lockDots'), lockMsg = $('lockMsg');
@@ -2201,6 +2223,98 @@ function resetEverything(){
   location.reload();
 }
 
+/* ─────────── 배경음악 (잔잔한 클래식 · 재생/멈춤) ─────────── */
+var bgmStarting = false;      // play() 요청이 처리 중인지
+var bgmGestureBound = false;  // 첫 사용자 동작 대기 리스너 부착 여부
+
+function isBgmMuted(){
+  try{ return localStorage.getItem(BGM_MUTED_KEY) === '1'; }catch(e){ return false; }
+}
+function setBgmMuted(m){
+  try{ localStorage.setItem(BGM_MUTED_KEY, m ? '1' : '0'); }catch(e){}
+}
+function refreshBgmUI(){
+  if(!bgmBtn) return;
+  var playing = !bgmAudio.paused;
+  bgmBtn.classList.toggle('playing', playing);
+  bgmBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  bgmBtn.setAttribute('aria-label', playing ? '배경음악 멈추기' : '배경음악 재생하기');
+  bgmBtn.setAttribute('title', playing ? '배경음악 멈추기' : '배경음악 재생하기');
+  if(bgmIcon) bgmIcon.textContent = playing ? '⏸' : '🎵';
+  if(bgmLabel) bgmLabel.textContent = playing ? '멈춤' : '음악';
+}
+function removeBgmGesture(){
+  if(!bgmGestureBound) return;
+  bgmGestureBound = false;
+  document.removeEventListener('pointerdown', onBgmFirstGesture, true);
+  document.removeEventListener('click', onBgmFirstGesture, true);
+  document.removeEventListener('keydown', onBgmFirstGesture, true);
+}
+function onBgmFirstGesture(ev){
+  // 음악 버튼 자체를 누른 경우는 버튼 클릭 처리에서 다룸
+  if(ev && ev.target && ev.target.closest && ev.target.closest('#bgmBtn')) return;
+  if(isBgmMuted()){ removeBgmGesture(); return; }
+  if(!bgmAudio.paused){ removeBgmGesture(); return; }
+  bgmPlay();
+}
+function bindBgmGesture(){
+  if(bgmGestureBound) return;
+  bgmGestureBound = true;
+  document.addEventListener('pointerdown', onBgmFirstGesture, true);
+  document.addEventListener('click', onBgmFirstGesture, true);
+  document.addEventListener('keydown', onBgmFirstGesture, true);
+}
+function bgmPlay(){
+  if(bgmStarting) return;
+  bgmStarting = true;
+  if(bgmAudio.volume !== BGM_VOLUME) bgmAudio.volume = BGM_VOLUME;
+  var p = null;
+  try{ p = bgmAudio.play(); }catch(e){ p = null; }
+  if(p && typeof p.then === 'function'){
+    p.then(function(){
+      bgmStarting = false;
+      removeBgmGesture();
+      refreshBgmUI();
+    }, function(){
+      // 브라우저 자동재생 정책 등으로 막힘 → 첫 사용자 동작에서 다시 시도
+      bgmStarting = false;
+      refreshBgmUI();
+      if(!isBgmMuted()) bindBgmGesture();
+    });
+  }else{
+    bgmStarting = false;
+    refreshBgmUI();
+  }
+}
+function initBgm(){
+  if(!bgmAudio || !bgmBtn) return;
+  bgmAudio.volume = BGM_VOLUME;
+  bgmAudio.loop = true;
+  refreshBgmUI();
+  bgmAudio.addEventListener('play', refreshBgmUI);
+  bgmAudio.addEventListener('playing', refreshBgmUI);
+  bgmAudio.addEventListener('pause', refreshBgmUI);
+  bgmAudio.addEventListener('ended', refreshBgmUI);
+
+  bgmBtn.addEventListener('click', function(){
+    if(bgmAudio.paused){
+      setBgmMuted(false);
+      bgmPlay();
+    }else{
+      removeBgmGesture();
+      bgmAudio.pause();
+      setBgmMuted(true);
+      refreshBgmUI();
+    }
+  });
+
+  // 사용자가 직접 꺼 둔 상태('1')가 아니면 페이지 로드 시 1회 자동재생 시도
+  if(!isBgmMuted()){
+    bindBgmGesture(); // 자동재생이 막히면 첫 사용자 동작(새해 인사 확인 버튼 포함)에서 이어서 재생
+    bgmPlay();
+  }
+}
+
 /* ─────────── 첫 인사(2027 새해 인사) · 그림 크게 보기 ─────────── */
 function hasSeenWelcome(){
   try{ return localStorage.getItem(WELCOME_KEY) === '1'; }catch(e){ return false; }
@@ -2372,6 +2486,9 @@ function bindEvents(){
   // 첫 인사
   welcomeStart.addEventListener('click', dismissWelcome);
   welcomeReopenBtn.addEventListener('click', reopenWelcome);
+
+  // 배경음악
+  initBgm();
 
   // 잠금 화면 키패드
   keypad.addEventListener('click', function(ev){
